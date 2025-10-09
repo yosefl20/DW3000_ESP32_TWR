@@ -1,0 +1,877 @@
+Command: C:\Users\Hugo\.espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Users\Hugo\esp\v5.5-rc1\esp-idf\tools/idf_monitor.py -p COM11 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\Hugo\PROJECTS_ESP32\makerfab_DW3000\build\makerfab_DW3000.elf C:\Users\Hugo\PROJECTS_ESP32\makerfab_DW3000\build\bootloader\bootloader.elf --force-color -m 'C:\Users\Hugo\.espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Users\Hugo\esp\v5.5-rc1\esp-idf\tools\idf.py' '-p' 'COM11'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5-rc1-dirty 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Aug 14 2025 06:41:50[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.0[0m
+[0;32mI (34) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (38) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1eaf8h (125688) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002eb20 vaddr=3ff80000 size=00020h (    32) load[0m
+[0;32mI (132) esp_image: segment 2: paddr=0002eb48 vaddr=3ffb0000 size=014d0h (  5328) load[0m
+[0;32mI (138) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=97480h (619648) map[0m
+[0;32mI (355) esp_image: segment 4: paddr=000c74a8 vaddr=3ffb14d0 size=02c58h ( 11352) load[0m
+[0;32mI (359) esp_image: segment 5: paddr=000ca108 vaddr=40080000 size=1a144h (106820) load[0m
+[0;32mI (413) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (414) boot: Disabling RNG early entropy source...[0m
+[0;32mI (424) cpu_start: Multicore app[0m
+[0;32mI (432) cpu_start: Pro cpu start user code[0m
+[0;32mI (432) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (433) app_init: Project name:     makerfab_DW3000[0m
+[0;32mI (437) app_init: App version:      1[0m
+[0;32mI (441) app_init: Compile time:     Aug 14 2025 06:52:46[0m
+[0;32mI (446) app_init: ELF file SHA256:  195b61961...[0m
+[0;32mI (450) app_init: ESP-IDF:          v5.5-rc1-dirty[0m
+[0;32mI (454) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (458) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (462) efuse_init: Chip rev:         v3.0[0m
+[0;32mI (466) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (472) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (477) heap_init: At 3FFB8528 len 00027AD8 (158 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (488) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 4009A144 len 00005EBC (23 KiB): IRAM[0m
+[0;32mI (500) spi_flash: detected chip: generic[0m
+[0;32mI (503) spi_flash: flash io: dio[0m
+[0;33mW (505) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (519) main_task: Started on CPU0[0m
+[0;32mI (529) main_task: Calling app_main()[0m
+[1;31mE (919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (919) DECA: 	SYS Time:	01ee6fe800[0m
+[1;31mE (919) DECA: 	TX Time:	01eab54c00[0m
+[1;31mE (919) DECA: 	Diff:		fc456400 (-979 us)[0m
+[1;31mE (919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (929) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (929) DECA: 	SYS Time:	0216125a00[0m
+[1;31mE (929) DECA: 	TX Time:	01fab46800[0m
+[1;31mE (939) DECA: 	Diff:		e4a20e00 (-7185 us)[0m
+[1;31mE (939) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (1119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (1119) DECA: 	SYS Time:	04e5cf1200[0m
+[1;31mE (1119) DECA: 	TX Time:	04e4606c00[0m
+[1;31mE (1119) DECA: 	Diff:		fe915a00 (-376 us)[0m
+[1;31mE (1119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (1129) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (1129) DECA: 	SYS Time:	050f7bf600[0m
+[1;31mE (1129) DECA: 	TX Time:	04f438b200[0m
+[1;31mE (1139) DECA: 	Diff:		e4bcbc00 (-7158 us)[0m
+[1;31mE (1139) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (1319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (1319) DECA: 	SYS Time:	07dfb2f400[0m
+[1;31mE (1319) DECA: 	TX Time:	07de293c00[0m
+[1;31mE (1319) DECA: 	Diff:		fe764800 (-403 us)[0m
+[1;31mE (1319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (1719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (1719) DECA: 	SYS Time:	0dd3b11c00[0m
+[1;31mE (1719) DECA: 	TX Time:	0dd193d600[0m
+[1;31mE (1719) DECA: 	Diff:		fde2ba00 (-555 us)[0m
+[1;31mE (1719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (4919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (4919) DECA: 	SYS Time:	3d71741400[0m
+[1;31mE (4919) DECA: 	TX Time:	3d6d2f7000[0m
+[1;31mE (4919) DECA: 	Diff:		fbbb5c00 (-1120 us)[0m
+[1;31mE (4919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (5119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (5119) DECA: 	SYS Time:	4068f28800[0m
+[1;31mE (5119) DECA: 	TX Time:	4066dd0200[0m
+[1;31mE (5119) DECA: 	Diff:		fdea7a00 (-547 us)[0m
+[1;31mE (5119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (5319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (5319) DECA: 	SYS Time:	4363036a00[0m
+[1;31mE (5319) DECA: 	TX Time:	4360b7da00[0m
+[1;31mE (5319) DECA: 	Diff:		fdb47000 (-602 us)[0m
+[1;31mE (5319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (5719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (5719) DECA: 	SYS Time:	4955f39c00[0m
+[1;31mE (5719) DECA: 	TX Time:	4953ed8400[0m
+[1;31mE (5719) DECA: 	Diff:		fdf9e800 (-531 us)[0m
+[1;31mE (5719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (5729) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (5729) DECA: 	SYS Time:	497f9caa00[0m
+[1;31mE (5729) DECA: 	TX Time:	4963e4f000[0m
+[1;31mE (5739) DECA: 	Diff:		e4484600 (-7277 us)[0m
+[1;31mE (5739) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (5919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (5919) DECA: 	SYS Time:	4c4f996000[0m
+[1;31mE (5919) DECA: 	TX Time:	4c4dcd9800[0m
+[1;31mE (5919) DECA: 	Diff:		fe343800 (-471 us)[0m
+[1;31mE (5919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (6119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (6119) DECA: 	SYS Time:	4f492f0e00[0m
+[1;31mE (6119) DECA: 	TX Time:	4f47855c00[0m
+[1;31mE (6119) DECA: 	Diff:		fe564e00 (-436 us)[0m
+[1;31mE (6119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (6719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (6719) DECA: 	SYS Time:	583616aa00[0m
+[1;31mE (6719) DECA: 	TX Time:	5834ae9200[0m
+[1;31mE (6719) DECA: 	Diff:		fe97e800 (-369 us)[0m
+[1;31mE (6719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (7119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (7119) DECA: 	SYS Time:	5e2aa74600[0m
+[1;31mE (7119) DECA: 	TX Time:	5e28388200[0m
+[1;31mE (7119) DECA: 	Diff:		fd913c00 (-638 us)[0m
+[1;31mE (7119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (7129) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (7129) DECA: 	SYS Time:	5e5448b600[0m
+[1;31mE (7129) DECA: 	TX Time:	5e3833d800[0m
+[1;31mE (7139) DECA: 	Diff:		e3eb2200 (-7373 us)[0m
+[1;31mE (7139) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (7719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (7719) DECA: 	SYS Time:	6716c09e00[0m
+[1;31mE (7719) DECA: 	TX Time:	6715549c00[0m
+[1;31mE (7719) DECA: 	Diff:		fe93fe00 (-373 us)[0m
+[1;31mE (7719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (7729) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (7729) DECA: 	SYS Time:	674069c400[0m
+[1;31mE (7729) DECA: 	TX Time:	6725722e00[0m
+[1;31mE (7739) DECA: 	Diff:		e5086a00 (-7080 us)[0m
+[1;31mE (7739) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (7919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (7919) DECA: 	SYS Time:	6a12008e00[0m
+[1;31mE (7919) DECA: 	TX Time:	6a0f30d800[0m
+[1;31mE (7919) DECA: 	Diff:		fd304a00 (-738 us)[0m
+[1;31mE (7919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (8119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (8119) DECA: 	SYS Time:	6d0b43ce00[0m
+[1;31mE (8119) DECA: 	TX Time:	6d08d92c00[0m
+[1;31mE (8119) DECA: 	Diff:		fd955e00 (-634 us)[0m
+[1;31mE (8119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (9319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (9319) DECA: 	SYS Time:	7ee575ea00[0m
+[1;31mE (9319) DECA: 	TX Time:	7ee339be00[0m
+[1;31mE (9319) DECA: 	Diff:		fdc3d400 (-586 us)[0m
+[1;31mE (9319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (9329) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (9329) DECA: 	SYS Time:	7f0f22d200[0m
+[1;31mE (9329) DECA: 	TX Time:	7f0a163400[0m
+[1;31mE (9339) DECA: 	Diff:		faf36200 (-1325 us)[0m
+[1;31mE (9339) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (9519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (9519) DECA: 	SYS Time:	81de8c2000[0m
+[1;31mE (9519) DECA: 	TX Time:	81dcdf4c00[0m
+[1;31mE (9519) DECA: 	Diff:		fe532c00 (-439 us)[0m
+[1;31mE (9519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (9719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (9719) DECA: 	SYS Time:	84d8e31c00[0m
+[1;31mE (9719) DECA: 	TX Time:	84d68baa00[0m
+[1;31mE (9719) DECA: 	Diff:		fda88e00 (-614 us)[0m
+[1;31mE (9719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (11719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (11719) DECA: 	SYS Time:	a2996d8400[0m
+[1;31mE (11719) DECA: 	TX Time:	a297bdc200[0m
+[1;31mE (11719) DECA: 	Diff:		fe503e00 (-442 us)[0m
+[1;31mE (11719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (12719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (12719) DECA: 	SYS Time:	b179e11200[0m
+[1;31mE (12719) DECA: 	TX Time:	b1785fd000[0m
+[1;31mE (12719) DECA: 	Diff:		fe7ebe00 (-395 us)[0m
+[1;31mE (12719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (12729) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (12729) DECA: 	SYS Time:	b1a5854a00[0m
+[1;31mE (12739) DECA: 	TX Time:	b18868c800[0m
+[1;31mE (12739) DECA: 	Diff:		e2e37e00 (-7643 us)[0m
+[1;31mE (12739) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (12919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (12919) DECA: 	SYS Time:	b474720200[0m
+[1;31mE (12919) DECA: 	TX Time:	b472e25000[0m
+[1;31mE (12919) DECA: 	Diff:		fe704e00 (-409 us)[0m
+[1;31mE (12919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (12929) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (12929) DECA: 	SYS Time:	b4a01a1000[0m
+[1;31mE (12939) DECA: 	TX Time:	b48fcd8c00[0m
+[1;31mE (12939) DECA: 	Diff:		efb37c00 (-4279 us)[0m
+[1;31mE (12939) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (12949) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (12949) DECA: 	SYS Time:	b4e9d3ae00[0m
+[1;31mE (12949) DECA: 	TX Time:	b48fcd8c00[0m
+[1;31mE (12959) DECA: 	Diff:		a5f9de00 (-23637 us)[0m
+[1;31mE (12959) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (13119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (13119) DECA: 	SYS Time:	b76d8f2200[0m
+[1;31mE (13119) DECA: 	TX Time:	b76bd8b000[0m
+[1;31mE (13119) DECA: 	Diff:		fe498e00 (-449 us)[0m
+[1;31mE (13119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (13129) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (13129) DECA: 	SYS Time:	b799373600[0m
+[1;31mE (13139) DECA: 	TX Time:	b7908bbe00[0m
+[1;31mE (13139) DECA: 	Diff:		f7548800 (-2276 us)[0m
+[1;31mE (13139) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (13319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (13319) DECA: 	SYS Time:	ba67066600[0m
+[1;31mE (13319) DECA: 	TX Time:	ba658e1200[0m
+[1;31mE (13319) DECA: 	Diff:		fe87ac00 (-385 us)[0m
+[1;31mE (13319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (13719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (13719) DECA: 	SYS Time:	c05a832a00[0m
+[1;31mE (13719) DECA: 	TX Time:	c0590d9200[0m
+[1;31mE (13719) DECA: 	Diff:		fe8a6800 (-383 us)[0m
+[1;31mE (13719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (14119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (14119) DECA: 	SYS Time:	c64f165800[0m
+[1;31mE (14119) DECA: 	TX Time:	c64c99fc00[0m
+[1;31mE (14119) DECA: 	Diff:		fd83a400 (-652 us)[0m
+[1;31mE (14119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (14139) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (14139) DECA: 	SYS Time:	c699ef0800[0m
+[1;31mE (14139) DECA: 	TX Time:	c6980d1c00[0m
+[1;31mE (14139) DECA: 	Diff:		fe1e1400 (-494 us)[0m
+[1;31mE (14139) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (14319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (14319) DECA: 	SYS Time:	c94cbef800[0m
+[1;31mE (14319) DECA: 	TX Time:	c94a04e400[0m
+[1;31mE (14319) DECA: 	Diff:		fd45ec00 (-715 us)[0m
+[1;31mE (14319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (14329) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (14329) DECA: 	SYS Time:	c9785b7200[0m
+[1;31mE (14339) DECA: 	TX Time:	c96c63a800[0m
+[1;31mE (14339) DECA: 	Diff:		f4083600 (-3142 us)[0m
+[1;31mE (14339) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (14519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (14519) DECA: 	SYS Time:	cc41be4400[0m
+[1;31mE (14519) DECA: 	TX Time:	cc4029fa00[0m
+[1;31mE (14519) DECA: 	Diff:		fe6bb600 (-414 us)[0m
+[1;31mE (14519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (16919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (16919) DECA: 	SYS Time:	eff7f59a00[0m
+[1;31mE (16919) DECA: 	TX Time:	eff5b75e00[0m
+[1;31mE (16919) DECA: 	Diff:		fdc1c400 (-588 us)[0m
+[1;31mE (16919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (16939) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (16939) DECA: 	SYS Time:	f043126a00[0m
+[1;31mE (16939) DECA: 	TX Time:	f0401dba00[0m
+[1;31mE (16939) DECA: 	Diff:		fd0b5000 (-776 us)[0m
+[1;31mE (16939) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (17119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (17119) DECA: 	SYS Time:	f2f2fa9a00[0m
+[1;31mE (17119) DECA: 	TX Time:	f2f14c1200[0m
+[1;31mE (17119) DECA: 	Diff:		fe517800 (-441 us)[0m
+[1;31mE (17119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (17319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (17319) DECA: 	SYS Time:	f5f2e2e400[0m
+[1;31mE (17319) DECA: 	TX Time:	f5f1482400[0m
+[1;31mE (17319) DECA: 	Diff:		fe654000 (-421 us)[0m
+[1;31mE (17329) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (17329) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (17329) DECA: 	SYS Time:	f61e8af400[0m
+[1;31mE (17339) DECA: 	TX Time:	f605f85600[0m
+[1;31mE (17339) DECA: 	Diff:		e76d6200 (-6451 us)[0m
+[1;31mE (17339) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (17519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (17519) DECA: 	SYS Time:	f8eeef6000[0m
+[1;31mE (17519) DECA: 	TX Time:	f8ec581400[0m
+[1;31mE (17519) DECA: 	Diff:		fd68b400 (-680 us)[0m
+[1;31mE (17529) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (17529) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (17529) DECA: 	SYS Time:	f91a977a00[0m
+[1;31mE (17539) DECA: 	TX Time:	f9072d1e00[0m
+[1;31mE (17539) DECA: 	Diff:		ec95a400 (-5097 us)[0m
+[1;31mE (17549) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (17719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (17719) DECA: 	SYS Time:	fbe9acb800[0m
+[1;31mE (17719) DECA: 	TX Time:	fbe809a200[0m
+[1;31mE (17719) DECA: 	Diff:		fe5cea00 (-429 us)[0m
+[1;31mE (17729) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (17729) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (17739) DECA: 	SYS Time:	fc156e2400[0m
+[1;31mE (17739) DECA: 	TX Time:	fc00e4ea00[0m
+[1;31mE (17739) DECA: 	Diff:		eb76c600 (-5392 us)[0m
+[1;31mE (17749) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (17919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (17919) DECA: 	SYS Time:	fed5d95600[0m
+[1;31mE (17919) DECA: 	TX Time:	fed460f000[0m
+[1;31mE (17919) DECA: 	Diff:		fe879a00 (-386 us)[0m
+[1;31mE (17919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (18919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (18919) DECA: 	SYS Time:	0db7604000[0m
+[1;31mE (18919) DECA: 	TX Time:	0db525f600[0m
+[1;31mE (18919) DECA: 	Diff:		fdc5b600 (-584 us)[0m
+[1;31mE (18919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (18929) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (18929) DECA: 	SYS Time:	0de2fcb800[0m
+[1;31mE (18939) DECA: 	TX Time:	0dc5e52a00[0m
+[1;31mE (18939) DECA: 	Diff:		e2e87200 (-7638 us)[0m
+[1;31mE (18939) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (19119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (19119) DECA: 	SYS Time:	10b1db8600[0m
+[1;31mE (19119) DECA: 	TX Time:	10af57ba00[0m
+[1;31mE (19119) DECA: 	Diff:		fd7c3400 (-660 us)[0m
+[1;31mE (19119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (20119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (20119) DECA: 	SYS Time:	1f91d9a600[0m
+[1;31mE (20119) DECA: 	TX Time:	1f9031aa00[0m
+[1;31mE (20119) DECA: 	Diff:		fe580400 (-434 us)[0m
+[1;31mE (20119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (20129) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (20129) DECA: 	SYS Time:	1fbd81b400[0m
+[1;31mE (20139) DECA: 	TX Time:	1fb8f9ca00[0m
+[1;31mE (20139) DECA: 	Diff:		fb781600 (-1189 us)[0m
+[1;31mE (20139) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (20319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (20319) DECA: 	SYS Time:	228b69a800[0m
+[1;31mE (20319) DECA: 	TX Time:	2289d22e00[0m
+[1;31mE (20319) DECA: 	Diff:		fe688600 (-417 us)[0m
+[1;31mE (20319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (21519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (21519) DECA: 	SYS Time:	346ba4d200[0m
+[1;31mE (21519) DECA: 	TX Time:	3463ea0a00[0m
+[1;31mE (21519) DECA: 	Diff:		f8453800 (-2029 us)[0m
+[1;31mE (21519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (21529) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (21529) DECA: 	SYS Time:	34939ae400[0m
+[1;31mE (21539) DECA: 	TX Time:	348905c800[0m
+[1;31mE (21549) DECA: 	Diff:		f56ae400 (-2778 us)[0m
+[1;31mE (21549) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (21719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (21719) DECA: 	SYS Time:	3761a18e00[0m
+[1;31mE (21719) DECA: 	TX Time:	375ce2a000[0m
+[1;31mE (21719) DECA: 	Diff:		fb411200 (-1246 us)[0m
+[1;31mE (21719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (21729) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (21729) DECA: 	SYS Time:	378d92a600[0m
+[1;31mE (21739) DECA: 	TX Time:	3782b0fe00[0m
+[1;31mE (21739) DECA: 	Diff:		f51e5800 (-2857 us)[0m
+[1;31mE (21739) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (21919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (21919) DECA: 	SYS Time:	3a5a5a2200[0m
+[1;31mE (21919) DECA: 	TX Time:	3a5713f200[0m
+[1;31mE (21919) DECA: 	Diff:		fcb9d000 (-859 us)[0m
+[1;31mE (21919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (22119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (22119) DECA: 	SYS Time:	3d5322b200[0m
+[1;31mE (22119) DECA: 	TX Time:	3d50970a00[0m
+[1;31mE (22119) DECA: 	Diff:		fd745800 (-668 us)[0m
+[1;31mE (22119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (22319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (22319) DECA: 	SYS Time:	404be3ca00[0m
+[1;31mE (22319) DECA: 	TX Time:	404a123c00[0m
+[1;31mE (22319) DECA: 	Diff:		fe2e7200 (-477 us)[0m
+[1;31mE (22319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (22519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (22519) DECA: 	SYS Time:	4347411200[0m
+[1;31mE (22519) DECA: 	TX Time:	434444d200[0m
+[1;31mE (22519) DECA: 	Diff:		fd03c000 (-783 us)[0m
+[1;31mE (22519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (22719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (22719) DECA: 	SYS Time:	4640986200[0m
+[1;31mE (22719) DECA: 	TX Time:	463d944400[0m
+[1;31mE (22719) DECA: 	Diff:		fcfbe200 (-791 us)[0m
+[1;31mE (22719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (22919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (22919) DECA: 	SYS Time:	4939aae000[0m
+[1;31mE (22919) DECA: 	TX Time:	49373a2000[0m
+[1;31mE (22919) DECA: 	Diff:		fd8f4000 (-640 us)[0m
+[1;31mE (22919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (23119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (23119) DECA: 	SYS Time:	4c33548200[0m
+[1;31mE (23119) DECA: 	TX Time:	4c30f35e00[0m
+[1;31mE (23119) DECA: 	Diff:		fd9edc00 (-624 us)[0m
+[1;31mE (23119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (23319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (23319) DECA: 	SYS Time:	4f2d5d2600[0m
+[1;31mE (23319) DECA: 	TX Time:	4f2ab5ce00[0m
+[1;31mE (23319) DECA: 	Diff:		fd58a800 (-696 us)[0m
+[1;31mE (23319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (23329) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (23329) DECA: 	SYS Time:	4f58fd7a00[0m
+[1;31mE (23339) DECA: 	TX Time:	4f51b36000[0m
+[1;31mE (23339) DECA: 	Diff:		f8b5e600 (-1913 us)[0m
+[1;31mE (23339) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (23519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (23519) DECA: 	SYS Time:	52263aac00[0m
+[1;31mE (23519) DECA: 	TX Time:	522468fc00[0m
+[1;31mE (23519) DECA: 	Diff:		fe2e5000 (-477 us)[0m
+[1;31mE (23519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (23719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (23719) DECA: 	SYS Time:	5520978600[0m
+[1;31mE (23719) DECA: 	TX Time:	551e1f2200[0m
+[1;31mE (23719) DECA: 	Diff:		fd879c00 (-648 us)[0m
+[1;31mE (23719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (24119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (24119) DECA: 	SYS Time:	5b13dcf400[0m
+[1;31mE (24119) DECA: 	TX Time:	5b11931400[0m
+[1;31mE (24119) DECA: 	Diff:		fdb62000 (-600 us)[0m
+[1;31mE (24119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (24319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (24319) DECA: 	SYS Time:	5e0e2fea00[0m
+[1;31mE (24319) DECA: 	TX Time:	5e0b4ebe00[0m
+[1;31mE (24319) DECA: 	Diff:		fd1ed400 (-756 us)[0m
+[1;31mE (24319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (24519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (24519) DECA: 	SYS Time:	6108bc0400[0m
+[1;31mE (24519) DECA: 	TX Time:	610514d400[0m
+[1;31mE (24519) DECA: 	Diff:		fc58d000 (-959 us)[0m
+[1;31mE (24519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (24719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (24719) DECA: 	SYS Time:	6400cce600[0m
+[1;31mE (24719) DECA: 	TX Time:	63fed0c600[0m
+[1;31mE (24719) DECA: 	Diff:		fe03e000 (-521 us)[0m
+[1;31mE (24719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (24919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (24919) DECA: 	SYS Time:	66fb3c9800[0m
+[1;31mE (24919) DECA: 	TX Time:	66f876a200[0m
+[1;31mE (24919) DECA: 	Diff:		fd3a0a00 (-728 us)[0m
+[1;31mE (24919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (25119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (25119) DECA: 	SYS Time:	69f4421200[0m
+[1;31mE (25119) DECA: 	TX Time:	69f22fe200[0m
+[1;31mE (25119) DECA: 	Diff:		fdedd000 (-543 us)[0m
+[1;31mE (25119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (25319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (25319) DECA: 	SYS Time:	6ced9b9a00[0m
+[1;31mE (25319) DECA: 	TX Time:	6cebecfe00[0m
+[1;31mE (25319) DECA: 	Diff:		fe516400 (-441 us)[0m
+[1;31mE (25319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (25519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (25519) DECA: 	SYS Time:	6fe884bc00[0m
+[1;31mE (25519) DECA: 	TX Time:	6fe5a76800[0m
+[1;31mE (25519) DECA: 	Diff:		fd22ac00 (-752 us)[0m
+[1;31mE (25519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (25719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (25719) DECA: 	SYS Time:	72e1dbbc00[0m
+[1;31mE (25719) DECA: 	TX Time:	72df5ba200[0m
+[1;31mE (25719) DECA: 	Diff:		fd7fe600 (-656 us)[0m
+[1;31mE (25719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (25919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (25919) DECA: 	SYS Time:	75dda69600[0m
+[1;31mE (25919) DECA: 	TX Time:	75d98e7400[0m
+[1;31mE (25919) DECA: 	Diff:		fbe7de00 (-1075 us)[0m
+[1;31mE (25919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (25929) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (25929) DECA: 	SYS Time:	76099b7200[0m
+[1;31mE (25939) DECA: 	TX Time:	75feed7000[0m
+[1;31mE (25939) DECA: 	Diff:		f551fe00 (-2804 us)[0m
+[1;31mE (25939) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (26119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (26119) DECA: 	SYS Time:	78d54e2c00[0m
+[1;31mE (26119) DECA: 	TX Time:	78d2ce2400[0m
+[1;31mE (26119) DECA: 	Diff:		fd7ff800 (-656 us)[0m
+[1;31mE (26119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (26519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (26519) DECA: 	SYS Time:	7ec7cff400[0m
+[1;31mE (26519) DECA: 	TX Time:	7ec64ed400[0m
+[1;31mE (26519) DECA: 	Diff:		fe7ee000 (-395 us)[0m
+[1;31mE (26519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (26529) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (26529) DECA: 	SYS Time:	7ef377fc00[0m
+[1;31mE (26529) DECA: 	TX Time:	7ed653de00[0m
+[1;31mE (26539) DECA: 	Diff:		e2dbe200 (-7651 us)[0m
+[1;31mE (26539) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (26719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (26719) DECA: 	SYS Time:	81c20aea00[0m
+[1;31mE (26719) DECA: 	TX Time:	81c0030e00[0m
+[1;31mE (26719) DECA: 	Diff:		fdf82400 (-533 us)[0m
+[1;31mE (26719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (26919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (26919) DECA: 	SYS Time:	84bc713e00[0m
+[1;31mE (26919) DECA: 	TX Time:	84b9b70200[0m
+[1;31mE (26919) DECA: 	Diff:		fd45c400 (-716 us)[0m
+[1;31mE (26919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (26929) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (26929) DECA: 	SYS Time:	84e81d3400[0m
+[1;31mE (26939) DECA: 	TX Time:	84df818400[0m
+[1;31mE (26939) DECA: 	Diff:		f7645000 (-2260 us)[0m
+[1;31mE (26939) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (27119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (27119) DECA: 	SYS Time:	87b60b9000[0m
+[1;31mE (27119) DECA: 	TX Time:	87b36c6600[0m
+[1;31mE (27119) DECA: 	Diff:		fd60d600 (-688 us)[0m
+[1;31mE (27119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (27319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (27319) DECA: 	SYS Time:	8aaf13de00[0m
+[1;31mE (27319) DECA: 	TX Time:	8aad234000[0m
+[1;31mE (27319) DECA: 	Diff:		fe0f6200 (-509 us)[0m
+[1;31mE (27319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (27519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (27519) DECA: 	SYS Time:	8da9bd2a00[0m
+[1;31mE (27519) DECA: 	TX Time:	8da6dc3600[0m
+[1;31mE (27519) DECA: 	Diff:		fd1f0c00 (-755 us)[0m
+[1;31mE (27519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (27539) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (27539) DECA: 	SYS Time:	8de9db5800[0m
+[1;31mE (27539) DECA: 	TX Time:	8dd4421400[0m
+[1;31mE (27539) DECA: 	Diff:		ea66bc00 (-5671 us)[0m
+[1;31mE (27539) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (27719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (27719) DECA: 	SYS Time:	90a304e600[0m
+[1;31mE (27719) DECA: 	TX Time:	90a0a3b800[0m
+[1;31mE (27719) DECA: 	Diff:		fd9ed200 (-624 us)[0m
+[1;31mE (27719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (27919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (27919) DECA: 	SYS Time:	939f334a00[0m
+[1;31mE (27919) DECA: 	TX Time:	939a554600[0m
+[1;31mE (27919) DECA: 	Diff:		fb21fc00 (-1277 us)[0m
+[1;31mE (27919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (28119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (28119) DECA: 	SYS Time:	9697c12a00[0m
+[1;31mE (28119) DECA: 	TX Time:	96940aa800[0m
+[1;31mE (28119) DECA: 	Diff:		fc497e00 (-974 us)[0m
+[1;31mE (28119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (28319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (28319) DECA: 	SYS Time:	999234f600[0m
+[1;31mE (28319) DECA: 	TX Time:	998dc01000[0m
+[1;31mE (28319) DECA: 	Diff:		fb8b1a00 (-1170 us)[0m
+[1;31mE (28319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (28519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (28519) DECA: 	SYS Time:	9c8b8e3000[0m
+[1;31mE (28519) DECA: 	TX Time:	9c877a7800[0m
+[1;31mE (28519) DECA: 	Diff:		fbec4800 (-1070 us)[0m
+[1;31mE (28519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (28719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (28719) DECA: 	SYS Time:	9f84dd6a00[0m
+[1;31mE (28719) DECA: 	TX Time:	9f81366c00[0m
+[1;31mE (28719) DECA: 	Diff:		fc590200 (-958 us)[0m
+[1;31mE (28719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (28919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (28919) DECA: 	SYS Time:	a27fcee200[0m
+[1;31mE (28919) DECA: 	TX Time:	a27afcb400[0m
+[1;31mE (28919) DECA: 	Diff:		fb2dd200 (-1265 us)[0m
+[1;31mE (28919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (28929) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (28929) DECA: 	SYS Time:	a2af42cc00[0m
+[1;31mE (28939) DECA: 	TX Time:	a2a0b4e200[0m
+[1;31mE (28939) DECA: 	Diff:		f1721600 (-3821 us)[0m
+[1;31mE (28939) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (29119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (29119) DECA: 	SYS Time:	a5790e3a00[0m
+[1;31mE (29119) DECA: 	TX Time:	a574ead800[0m
+[1;31mE (29119) DECA: 	Diff:		fbdc9e00 (-1086 us)[0m
+[1;31mE (29119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (29319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (29319) DECA: 	SYS Time:	a87301e400[0m
+[1;31mE (29319) DECA: 	TX Time:	a86e5e5400[0m
+[1;31mE (29319) DECA: 	Diff:		fb5c7000 (-1218 us)[0m
+[1;31mE (29319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (29519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (29519) DECA: 	SYS Time:	ab6cb84c00[0m
+[1;31mE (29519) DECA: 	TX Time:	ab681c9c00[0m
+[1;31mE (29519) DECA: 	Diff:		fb645000 (-1209 us)[0m
+[1;31mE (29519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (29719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (29719) DECA: 	SYS Time:	ae669b0400[0m
+[1;31mE (29719) DECA: 	TX Time:	ae61e04200[0m
+[1;31mE (29719) DECA: 	Diff:		fb453e00 (-1241 us)[0m
+[1;31mE (29719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (29919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (29919) DECA: 	SYS Time:	b1616cf000[0m
+[1;31mE (29919) DECA: 	TX Time:	b15b8f6200[0m
+[1;31mE (29919) DECA: 	Diff:		fa227200 (-1540 us)[0m
+[1;31mE (29919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (29929) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (29929) DECA: 	SYS Time:	b18e4bd200[0m
+[1;31mE (29939) DECA: 	TX Time:	b1815adc00[0m
+[1;31mE (29939) DECA: 	Diff:		f30f0a00 (-3397 us)[0m
+[1;31mE (29939) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (30119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (30119) DECA: 	SYS Time:	b459c3f800[0m
+[1;31mE (30119) DECA: 	TX Time:	b455473000[0m
+[1;31mE (30119) DECA: 	Diff:		fb833800 (-1178 us)[0m
+[1;31mE (30119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (30319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (30319) DECA: 	SYS Time:	b753fee000[0m
+[1;31mE (30319) DECA: 	TX Time:	b74f383000[0m
+[1;31mE (30319) DECA: 	Diff:		fb395000 (-1254 us)[0m
+[1;31mE (30319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (30519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (30519) DECA: 	SYS Time:	ba4d770a00[0m
+[1;31mE (30519) DECA: 	TX Time:	ba48cf9c00[0m
+[1;31mE (30519) DECA: 	Diff:		fb589200 (-1221 us)[0m
+[1;31mE (30519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (30719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (30719) DECA: 	SYS Time:	bd47222000[0m
+[1;31mE (30719) DECA: 	TX Time:	bd4272f200[0m
+[1;31mE (30719) DECA: 	Diff:		fb50d200 (-1229 us)[0m
+[1;31mE (30719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (30919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (30919) DECA: 	SYS Time:	c040ec5c00[0m
+[1;31mE (30919) DECA: 	TX Time:	c03c2da800[0m
+[1;31mE (30919) DECA: 	Diff:		fb414c00 (-1245 us)[0m
+[1;31mE (30919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (31119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (31119) DECA: 	SYS Time:	c33a90ae00[0m
+[1;31mE (31119) DECA: 	TX Time:	c335e57600[0m
+[1;31mE (31119) DECA: 	Diff:		fb54c800 (-1225 us)[0m
+[1;31mE (31119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (31319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (31319) DECA: 	SYS Time:	c633421800[0m
+[1;31mE (31319) DECA: 	TX Time:	c62f9adc00[0m
+[1;31mE (31319) DECA: 	Diff:		fc58c400 (-959 us)[0m
+[1;31mE (31319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (31519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (31519) DECA: 	SYS Time:	c92e7c7400[0m
+[1;31mE (31519) DECA: 	TX Time:	c929bdce00[0m
+[1;31mE (31519) DECA: 	Diff:		fb415a00 (-1245 us)[0m
+[1;31mE (31519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (31529) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (31529) DECA: 	SYS Time:	c95a6d8c00[0m
+[1;31mE (31539) DECA: 	TX Time:	c94f31f800[0m
+[1;31mE (31539) DECA: 	Diff:		f4c46c00 (-2949 us)[0m
+[1;31mE (31539) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (31719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (31719) DECA: 	SYS Time:	cc28121200[0m
+[1;31mE (31719) DECA: 	TX Time:	cc234f4800[0m
+[1;31mE (31719) DECA: 	Diff:		fb3d3600 (-1250 us)[0m
+[1;31mE (31719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (31919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (31919) DECA: 	SYS Time:	cf21b3f400[0m
+[1;31mE (31919) DECA: 	TX Time:	cf1d103c00[0m
+[1;31mE (31919) DECA: 	Diff:		fb5c4800 (-1218 us)[0m
+[1;31mE (31919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (32119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (32119) DECA: 	SYS Time:	d21b32f200[0m
+[1;31mE (32119) DECA: 	TX Time:	d21687a400[0m
+[1;31mE (32119) DECA: 	Diff:		fb54b200 (-1225 us)[0m
+[1;31mE (32119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (32129) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (32129) DECA: 	SYS Time:	d24723fa00[0m
+[1;31mE (32139) DECA: 	TX Time:	d23c59d200[0m
+[1;31mE (32139) DECA: 	Diff:		f535d800 (-2832 us)[0m
+[1;31mE (32139) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (32319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (32319) DECA: 	SYS Time:	d514f7d400[0m
+[1;31mE (32319) DECA: 	TX Time:	d510392200[0m
+[1;31mE (32319) DECA: 	Diff:		fb414e00 (-1245 us)[0m
+[1;31mE (32319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (32519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (32519) DECA: 	SYS Time:	d80e90b800[0m
+[1;31mE (32519) DECA: 	TX Time:	d80a046c00[0m
+[1;31mE (32519) DECA: 	Diff:		fb73b400 (-1194 us)[0m
+[1;31mE (32519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (32719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (32719) DECA: 	SYS Time:	db0856f600[0m
+[1;31mE (32719) DECA: 	TX Time:	db03af7e00[0m
+[1;31mE (32719) DECA: 	Diff:		fb588800 (-1222 us)[0m
+[1;31mE (32719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (32919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (32919) DECA: 	SYS Time:	de02194a00[0m
+[1;31mE (32919) DECA: 	TX Time:	ddfd71e800[0m
+[1;31mE (32919) DECA: 	Diff:		fb589e00 (-1221 us)[0m
+[1;31mE (32919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (33119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (33119) DECA: 	SYS Time:	e0fbe0a800[0m
+[1;31mE (33119) DECA: 	TX Time:	e0f725dc00[0m
+[1;31mE (33119) DECA: 	Diff:		fb453400 (-1241 us)[0m
+[1;31mE (33119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (33319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (33319) DECA: 	SYS Time:	e3f5a1e600[0m
+[1;31mE (33319) DECA: 	TX Time:	e3f0d76600[0m
+[1;31mE (33319) DECA: 	Diff:		fb358000 (-1257 us)[0m
+[1;31mE (33319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (33519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (33519) DECA: 	SYS Time:	e6ef44c400[0m
+[1;31mE (33519) DECA: 	TX Time:	e6ea95aa00[0m
+[1;31mE (33519) DECA: 	Diff:		fb50e600 (-1229 us)[0m
+[1;31mE (33519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (33719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (33719) DECA: 	SYS Time:	e9e8ed7800[0m
+[1;31mE (33719) DECA: 	TX Time:	e9e510c400[0m
+[1;31mE (33719) DECA: 	Diff:		fc234c00 (-1014 us)[0m
+[1;31mE (33719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (33919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (33919) DECA: 	SYS Time:	ece1c15c00[0m
+[1;31mE (33919) DECA: 	TX Time:	ecdeba6800[0m
+[1;31mE (33919) DECA: 	Diff:		fcf90c00 (-794 us)[0m
+[1;31mE (33919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (34119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (34119) DECA: 	SYS Time:	efdc678800[0m
+[1;31mE (34119) DECA: 	TX Time:	efd86fc200[0m
+[1;31mE (34119) DECA: 	Diff:		fc083a00 (-1041 us)[0m
+[1;31mE (34119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (34319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (34319) DECA: 	SYS Time:	f2d8201200[0m
+[1;31mE (34319) DECA: 	TX Time:	f2d2252800[0m
+[1;31mE (34319) DECA: 	Diff:		fa051600 (-1570 us)[0m
+[1;31mE (34319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (34519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (34519) DECA: 	SYS Time:	f5cff80400[0m
+[1;31mE (34519) DECA: 	TX Time:	f5cc001600[0m
+[1;31mE (34519) DECA: 	Diff:		fc081200 (-1041 us)[0m
+[1;31mE (34519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (34719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (34719) DECA: 	SYS Time:	f8c98f8000[0m
+[1;31mE (34719) DECA: 	TX Time:	f8c59b8600[0m
+[1;31mE (34719) DECA: 	Diff:		fc0c0600 (-1037 us)[0m
+[1;31mE (34719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (34919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (34919) DECA: 	SYS Time:	fbc35dc000[0m
+[1;31mE (34919) DECA: 	TX Time:	fbbf717400[0m
+[1;31mE (34919) DECA: 	Diff:		fc13b400 (-1030 us)[0m
+[1;31mE (34919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (35119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (35119) DECA: 	SYS Time:	febc915600[0m
+[1;31mE (35119) DECA: 	TX Time:	feb911e000[0m
+[1;31mE (35119) DECA: 	Diff:		fc808a00 (-918 us)[0m
+[1;31mE (35119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (35319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (35319) DECA: 	SYS Time:	01b6f56000[0m
+[1;31mE (35319) DECA: 	TX Time:	01b3052a00[0m
+[1;31mE (35319) DECA: 	Diff:		fc0fca00 (-1034 us)[0m
+[1;31mE (35319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (35519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (35519) DECA: 	SYS Time:	04b0edf800[0m
+[1;31mE (35519) DECA: 	TX Time:	04acea3e00[0m
+[1;31mE (35519) DECA: 	Diff:		fbfc4600 (-1054 us)[0m
+[1;31mE (35519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (35719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (35719) DECA: 	SYS Time:	07aa641600[0m
+[1;31mE (35719) DECA: 	TX Time:	07a6684000[0m
+[1;31mE (35719) DECA: 	Diff:		fc042a00 (-1045 us)[0m
+[1;31mE (35719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (35919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (35919) DECA: 	SYS Time:	0aa47fe800[0m
+[1;31mE (35919) DECA: 	TX Time:	0aa0709600[0m
+[1;31mE (35919) DECA: 	Diff:		fbf0ae00 (-1065 us)[0m
+[1;31mE (35919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (36119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (36119) DECA: 	SYS Time:	0d9db16800[0m
+[1;31mE (36119) DECA: 	TX Time:	0d99c52200[0m
+[1;31mE (36119) DECA: 	Diff:		fc13ba00 (-1030 us)[0m
+[1;31mE (36119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (36319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (36319) DECA: 	SYS Time:	1096284a00[0m
+[1;31mE (36319) DECA: 	TX Time:	109376ac00[0m
+[1;31mE (36319) DECA: 	Diff:		fd4e6200 (-707 us)[0m
+[1;31mE (36319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (36519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (36519) DECA: 	SYS Time:	1390ed1e00[0m
+[1;31mE (36519) DECA: 	TX Time:	138d200000[0m
+[1;31mE (36519) DECA: 	Diff:		fc32e200 (-998 us)[0m
+[1;31mE (36519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (36719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (36719) DECA: 	SYS Time:	168a8e2200[0m
+[1;31mE (36719) DECA: 	TX Time:	16869e0600[0m
+[1;31mE (36719) DECA: 	Diff:		fc0fe400 (-1033 us)[0m
+[1;31mE (36719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (36919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (36919) DECA: 	SYS Time:	19849a3c00[0m
+[1;31mE (36919) DECA: 	TX Time:	1980a64c00[0m
+[1;31mE (36919) DECA: 	Diff:		fc0c1000 (-1037 us)[0m
+[1;31mE (36919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (37119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (37119) DECA: 	SYS Time:	1c7e3e9600[0m
+[1;31mE (37119) DECA: 	TX Time:	1c7a46b600[0m
+[1;31mE (37119) DECA: 	Diff:		fc082000 (-1041 us)[0m
+[1;31mE (37119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (37319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (37319) DECA: 	SYS Time:	1f77e86400[0m
+[1;31mE (37319) DECA: 	TX Time:	1f73fc2600[0m
+[1;31mE (37319) DECA: 	Diff:		fc13c200 (-1029 us)[0m
+[1;31mE (37319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (37519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (37519) DECA: 	SYS Time:	2271c5c800[0m
+[1;31mE (37519) DECA: 	TX Time:	226dbe4e00[0m
+[1;31mE (37519) DECA: 	Diff:		fbf88600 (-1057 us)[0m
+[1;31mE (37519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (37719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (37719) DECA: 	SYS Time:	256b29e200[0m
+[1;31mE (37719) DECA: 	TX Time:	25678b5000[0m
+[1;31mE (37719) DECA: 	Diff:		fc616e00 (-950 us)[0m
+[1;31mE (37719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (37919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (37919) DECA: 	SYS Time:	28649f8600[0m
+[1;31mE (37919) DECA: 	TX Time:	28612fa800[0m
+[1;31mE (37919) DECA: 	Diff:		fc902200 (-902 us)[0m
+[1;31mE (37919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (38119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (38119) DECA: 	SYS Time:	2b5ef43a00[0m
+[1;31mE (38119) DECA: 	TX Time:	2b5ae8e000[0m
+[1;31mE (38119) DECA: 	Diff:		fbf4a600 (-1061 us)[0m
+[1;31mE (38119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (38319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (38319) DECA: 	SYS Time:	2e587eea00[0m
+[1;31mE (38319) DECA: 	TX Time:	2e549a6a00[0m
+[1;31mE (38319) DECA: 	Diff:		fc1b8000 (-1022 us)[0m
+[1;31mE (38319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (38519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (38519) DECA: 	SYS Time:	3151c74e00[0m
+[1;31mE (38519) DECA: 	TX Time:	314eadce00[0m
+[1;31mE (38519) DECA: 	Diff:		fce68000 (-813 us)[0m
+[1;31mE (38519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (38719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (38719) DECA: 	SYS Time:	344bf16400[0m
+[1;31mE (38719) DECA: 	TX Time:	3447f98c00[0m
+[1;31mE (38719) DECA: 	Diff:		fc082800 (-1041 us)[0m
+[1;31mE (38719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (38919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (38919) DECA: 	SYS Time:	3746c60200[0m
+[1;31mE (38919) DECA: 	TX Time:	3741c62800[0m
+[1;31mE (38919) DECA: 	Diff:		fb002600 (-1312 us)[0m
+[1;31mE (38919) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (39119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (39119) DECA: 	SYS Time:	3a3f6f8a00[0m
+[1;31mE (39119) DECA: 	TX Time:	3a3b7f6a00[0m
+[1;31mE (39119) DECA: 	Diff:		fc0fe000 (-1033 us)[0m
+[1;31mE (39119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (39319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (39319) DECA: 	SYS Time:	3d39309200[0m
+[1;31mE (39319) DECA: 	TX Time:	3d3534d400[0m
+[1;31mE (39319) DECA: 	Diff:		fc044200 (-1045 us)[0m
+[1;31mE (39319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (39519) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (39519) DECA: 	SYS Time:	4032f2b600[0m
+[1;31mE (39519) DECA: 	TX Time:	402f029600[0m
+[1;31mE (39519) DECA: 	Diff:		fc0fe000 (-1033 us)[0m
+[1;31mE (39519) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (39719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (39719) DECA: 	SYS Time:	432ae47000[0m
+[1;31mE (39719) DECA: 	TX Time:	4328af1000[0m
+[1;31mE (39719) DECA: 	Diff:		fdcaa000 (-579 us)[0m
+[1;31mE (39719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (39919) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (39929) DECA: 	SYS Time:	463ddcbe00[0m
+[1;31mE (39929) DECA: 	TX Time:	462c130600[0m
+[1;31mE (39929) DECA: 	Diff:		ee364800 (-4670 us)[0m
+[1;31mE (39929) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (39939) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (39939) DECA: 	SYS Time:	4669b4f000[0m
+[1;31mE (39939) DECA: 	TX Time:	462c130600[0m
+[1;31mE (39949) DECA: 	Diff:		c25e1600 (-16182 us)[0m
+[1;31mE (39949) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (40119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (40119) DECA: 	SYS Time:	49202e6000[0m
+[1;31mE (40119) DECA: 	TX Time:	491c3a6400[0m
+[1;31mE (40119) DECA: 	Diff:		fc0c0400 (-1037 us)[0m
+[1;31mE (40119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (40319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (40319) DECA: 	SYS Time:	4c17fdae00[0m
+[1;31mE (40319) DECA: 	TX Time:	4c15d6fc00[0m
+[1;31mE (40319) DECA: 	Diff:		fdd94e00 (-564 us)[0m
+[1;31mE (40319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (40719) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (40719) DECA: 	SYS Time:	520d904e00[0m
+[1;31mE (40719) DECA: 	TX Time:	520980f800[0m
+[1;31mE (40719) DECA: 	Diff:		fbf0aa00 (-1065 us)[0m
+[1;31mE (40719) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (41319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (41319) DECA: 	SYS Time:	5af90d8000[0m
+[1;31mE (41319) DECA: 	TX Time:	5af64c2c00[0m
+[1;31mE (41319) DECA: 	Diff:		fd3eac00 (-723 us)[0m
+[1;31mE (41319) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (42119) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (42119) DECA: 	SYS Time:	66e0123000[0m
+[1;31mE (42119) DECA: 	TX Time:	66ddd81a00[0m
+[1;31mE (42119) DECA: 	Diff:		fdc5ea00 (-584 us)[0m
+[1;31mE (42119) TWR: Failed to send Response to [0000000000000003][0m
+[1;31mE (43319) DECA: TX error (0x3ffb4888)[0m
+[1;31mE (43319) DECA: 	SYS Time:	78bbe15600[0m
+[1;31mE (43319) DECA: 	TX Time:	78b83b2000[0m
+[1;31mE (43319) DECA: 	Diff:		fc59ca00 (-958 us)[0m
+[1;31mE (43319) TWR: Failed to send Response to [0000000000000003][0m

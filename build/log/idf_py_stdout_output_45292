@@ -1,0 +1,12 @@
+Command: ninja all
+[0/1] Re-running CMake...
+-- Component directory C:/Users/Hugo/esp/v5.5-rc1/esp-idf/components/iot_bridge does not contain a CMakeLists.txt file. No component will be added
+-- Component directory C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/components/dw3000_decadriver_source does not contain a CMakeLists.txt file. No component will be added
+-- Minimal build - OFF
+-- ccache will be used for faster recompilation
+-- git rev-parse returned 'fatal: not a git repository (or any of the parent directories): .git'
+-- Could not use 'git describe' to determine PROJECT_VER.
+-- Building ESP-IDF components for target esp32
+-- Configuring incomplete, errors occurred!
+FAILED: build.ninja 
+C:\Users\Hugo\.espressif\tools\cmake\3.30.2\bin\cmake.exe --regenerate-during-build -SC:\Users\Hugo\PROJECTS_ESP32\makerfab_DW3000 -BC:\Users\Hugo\PROJECTS_ESP32\makerfab_DW3000\build

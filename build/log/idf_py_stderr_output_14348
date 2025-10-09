@@ -1,0 +1,12 @@
+Command: cmake -G Ninja -DPYTHON_DEPS_CHECKED=1 -DPYTHON=C:\Users\Hugo\.espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe -DESP_PLATFORM=1 -DCCACHE_ENABLE=1 C:\Users\Hugo\PROJECTS_ESP32\makerfab_DW3000
+CMake Error at C:/Users/Hugo/esp/v5.5-rc1/esp-idf/tools/cmake/build.cmake:328 (message):
+  Failed to resolve component 'dw3000_decadriver_source' required by
+  component 'uwb_core': unknown name.
+Call Stack (most recent call first):
+  C:/Users/Hugo/esp/v5.5-rc1/esp-idf/tools/cmake/build.cmake:371 (__build_resolve_and_add_req)
+  C:/Users/Hugo/esp/v5.5-rc1/esp-idf/tools/cmake/build.cmake:372 (__build_expand_requirements)
+  C:/Users/Hugo/esp/v5.5-rc1/esp-idf/tools/cmake/build.cmake:676 (__build_expand_requirements)
+  C:/Users/Hugo/esp/v5.5-rc1/esp-idf/tools/cmake/project.cmake:736 (idf_build_process)
+  CMakeLists.txt:14 (project)
+
+

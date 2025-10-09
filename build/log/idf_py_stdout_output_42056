@@ -1,0 +1,2666 @@
+Command: C:\Users\Hugo\.espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Users\Hugo\esp\v5.5-rc1\esp-idf\tools/idf_monitor.py -p COM12 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\Hugo\PROJECTS_ESP32\makerfab_DW3000\build\makerfab_DW3000.elf C:\Users\Hugo\PROJECTS_ESP32\makerfab_DW3000\build\bootloader\bootloader.elf --force-color -m 'C:\Users\Hugo\.espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Users\Hugo\esp\v5.5-rc1\esp-idf\tools\idf.py' '-p' 'COM12'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5-rc1-dirty 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Aug 14 2025 06:41:50[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (34) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (38) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f42ch (128044) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f454 vaddr=3ff80000 size=00020h (    32) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=0002f47c vaddr=3ffb0000 size=00b9ch (  2972) load[0m
+[0;32mI (138) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=990f0h (626928) map[0m
+[0;32mI (358) esp_image: segment 4: paddr=000c9118 vaddr=3ffb0b9c size=1359ch ( 79260) load[0m
+[0;32mI (387) esp_image: segment 5: paddr=000dc6bc vaddr=40080000 size=1a144h (106820) load[0m
+[0;32mI (446) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (446) boot: Disabling RNG early entropy source...[0m
+[0;32mI (456) cpu_start: Multicore app[0m
+[0;32mI (465) cpu_start: Pro cpu start user code[0m
+[0;32mI (465) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (465) app_init: Application information:[0m
+[0;32mI (465) app_init: Project name:     makerfab_DW3000[0m
+[0;32mI (469) app_init: App version:      1[0m
+[0;32mI (473) app_init: Compile time:     Aug 15 2025 05:47:22[0m
+[0;32mI (478) app_init: ELF file SHA256:  f234972b2...[0m
+[0;32mI (482) app_init: ESP-IDF:          v5.5-rc1-dirty[0m
+[0;32mI (487) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (491) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (495) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (499) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (505) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (510) heap_init: At 3FFC8538 len 00017AC8 (94 KiB): DRAM[0m
+[0;32mI (515) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (520) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (526) heap_init: At 4009A144 len 00005EBC (23 KiB): IRAM[0m
+[0;32mI (533) spi_flash: detected chip: generic[0m
+[0;32mI (535) spi_flash: flash io: dio[0m
+[0;33mW (538) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (551) main_task: Started on CPU0[0m
+[0;32mI (561) main_task: Calling app_main()[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5-rc1-dirty 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Aug 14 2025 06:41:50[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (34) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (38) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f42ch (128044) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f454 vaddr=3ff80000 size=00020h (    32) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=0002f47c vaddr=3ffb0000 size=00b9ch (  2972) load[0m
+[0;32mI (138) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=990f0h (626928) map[0m
+[0;32mI (358) esp_image: segment 4: paddr=000c9118 vaddr=3ffb0b9c size=1359ch ( 79260) load[0m
+[0;32mI (387) esp_image: segment 5: paddr=000dc6bc vaddr=40080000 size=1a144h (106820) load[0m
+[0;32mI (446) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (446) boot: Disabling RNG early entropy source...[0m
+[0;32mI (456) cpu_start: Multicore app[0m
+[0;32mI (465) cpu_start: Pro cpu start user code[0m
+[0;32mI (465) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (465) app_init: Application information:[0m
+[0;32mI (465) app_init: Project name:     makerfab_DW3000[0m
+[0;32mI (469) app_init: App version:      1[0m
+[0;32mI (473) app_init: Compile time:     Aug 15 2025 05:47:22[0m
+[0;32mI (478) app_init: ELF file SHA256:  f234972b2...[0m
+[0;32mI (482) app_init: ESP-IDF:          v5.5-rc1-dirty[0m
+[0;32mI (487) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (491) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (495) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (499) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (505) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (510) heap_init: At 3FFC8538 len 00017AC8 (94 KiB): DRAM[0m
+[0;32mI (515) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (520) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (526) heap_init: At 4009A144 len 00005EBC (23 KiB): IRAM[0m
+[0;32mI (533) spi_flash: detected chip: generic[0m
+[0;32mI (535) spi_flash: flash io: dio[0m
+[0;33mW (538) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (551) main_task: Started on CPU0[0m
+[0;32mI (561) main_task: Calling app_main()[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5-rc1-dirty 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Aug 14 2025 06:41:50[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (34) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (38) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f42ch (128044) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f454 vaddr=3ff80000 size=00020h (    32) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=0002f47c vaddr=3ffb0000 size=00b9ch (  2972) load[0m
+[0;32mI (138) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=990f0h (626928) map[0m
+[0;32mI (358) esp_image: segment 4: paddr=000c9118 vaddr=3ffb0b9c size=1359ch ( 79260) load[0m
+[0;32mI (387) esp_image: segment 5: paddr=000dc6bc vaddr=40080000 size=1a144h (106820) load[0m
+[0;32mI (446) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (446) boot: Disabling RNG early entropy source...[0m
+[0;32mI (456) cpu_start: Multicore app[0m
+[0;32mI (465) cpu_start: Pro cpu start user code[0m
+[0;32mI (465) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (465) app_init: Application information:[0m
+[0;32mI (465) app_init: Project name:     makerfab_DW3000[0m
+[0;32mI (470) app_init: App version:      1[0m
+[0;32mI (473) app_init: Compile time:     Aug 15 2025 05:47:22[0m
+[0;32mI (478) app_init: ELF file SHA256:  f234972b2...[0m
+[0;32mI (482) app_init: ESP-IDF:          v5.5-rc1-dirty[0m
+[0;32mI (487) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (491) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (495) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (499) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (505) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (510) heap_init: At 3FFC8538 len 00017AC8 (94 KiB): DRAM[0m
+[0;32mI (515) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (520) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (526) heap_init: At 4009A144 len 00005EBC (23 KiB): IRAM[0m
+[0;32mI (533) spi_flash: detected chip: generic[0m
+[0;32mI (535) spi_flash: flash io: dio[0m
+[0;33mW (538) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (551) main_task: Started on CPU0[0m
+[0;32mI (561) main_task: Calling app_main()[0m
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5-rc1-dirty 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Aug 14 2025 06:41:50[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (34) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (38) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f42ch (128044) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f454 vaddr=3ff80000 size=00020h (    32) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=0002f47c vaddr=3ffb0000 size=00b9ch (  2972) load[0m
+[0;32mI (137) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=990f0h (626928) map[0m
+[0;32mI (358) esp_image: segment 4: paddr=000c9118 vaddr=3ffb0b9c size=1359ch ( 79260) load[0m
+[0;32mI (387) esp_image: segment 5: paddr=000dc6bc vaddr=40080000 size=1a144h (106820) load[0m
+[0;32mI (446) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (446) boot: Disabling RNG early entropy source...[0m
+[0;32mI (456) cpu_start: Multicore app[0m
+[0;32mI (465) cpu_start: Pro cpu start user code[0m
+[0;32mI (465) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (465) app_init: Application information:[0m
+[0;32mI (465) app_init: Project name:     makerfab_DW3000[0m
+[0;32mI (469) app_init: App version:      1[0m
+[0;32mI (473) app_init: Compile time:     Aug 15 2025 05:47:22[0m
+[0;32mI (478) app_init: ELF file SHA256:  f234972b2...[0m
+[0;32mI (482) app_init: ESP-IDF:          v5.5-rc1-dirty[0m
+[0;32mI (487) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (490) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (494) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (499) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (505) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (510) heap_init: At 3FFC8538 len 00017AC8 (94 KiB): DRAM[0m
+[0;32mI (515) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (520) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (526) heap_init: At 4009A144 len 00005EBC (23 KiB): IRAM[0m
+[0;32mI (533) spi_flash: detected chip: generic[0m
+[0;32mI (535) spi_flash: flash io: dio[0m
+[0;33mW (538) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (551) main_task: Started on CPU0[0m
+[0;32mI (561) main_task: Calling app_main()[0m
+[1;31mE (1231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1241) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1431) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1631) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1851) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1851) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2041) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2051) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2051) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2251) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2251) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2431) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2641) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2641) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3041) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3041) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3241) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3441) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3631) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4031) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4241) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4441) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4641) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4641) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4641) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (5031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5031) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (5231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5231) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (5431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5451) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5451) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (5631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5641) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5651) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5651) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (5831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (5841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (6031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6041) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6051) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6051) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (6231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6241) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (6431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6441) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (6631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6641) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6641) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (6831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (6831) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (7031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (7031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (7041) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (7041) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (7231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (7231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (7231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (7231) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (7431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (7431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (7431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (7431) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (7631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (89231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (110231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (154831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (154841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (154851) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (154851) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (157631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (157631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (157831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (157831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (157841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (157841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (158031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158031) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (158231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158251) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158251) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (158431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158441) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (158631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (158841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (159031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159031) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (159231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159231) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (159431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159451) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159451) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (159631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (159631) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (160031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (160041) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (160041) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (160041) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (160231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (160431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (160441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (160451) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (160451) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (160631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (161031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (161231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (161231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (161431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (161431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (161431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (161431) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (161631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (161631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (161631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (161631) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (162031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (162231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (162231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (162431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (162431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (162441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (162441) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (162631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163241) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (163431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163441) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (163831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (163841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (164031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (164231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (164431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (164431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (164441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (164441) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (164831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (164831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (164841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (164841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (165031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (165231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (165431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (165441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (165451) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (165451) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (165831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (165841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (165841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (165841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (166031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166041) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166051) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166051) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (166231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166231) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (166431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166441) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (166831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166851) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (166851) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (167031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167031) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (167231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167241) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (167431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167441) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (167831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (167841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (168031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168041) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168041) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168041) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (168231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168241) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168241) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (168431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168431) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (168831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (168841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (169031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169031) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (169231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169431) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169441) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169441) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (169831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (169831) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (170031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (170231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (170631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (170631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (170631) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (170631) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (170831) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (170841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (170841) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (170841) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (171031) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (171231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (171231) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (171431) TWR: RX timeout from [0000000000000001][0m
+[0;33mW (221521) httpd_uri: httpd_uri: URI '/favicon.ico' not found[0m
+[0;33mW (221521) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI[0m
+[0;33mW (224351) httpd_uri: httpd_uri: URI '/favicon.ico' not found[0m
+[0;33mW (224351) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5-rc1-dirty 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Aug 14 2025 06:41:50[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (34) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (38) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f42ch (128044) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f454 vaddr=3ff80000 size=00020h (    32) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=0002f47c vaddr=3ffb0000 size=00b9ch (  2972) load[0m
+[0;32mI (138) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=990f0h (626928) map[0m
+[0;32mI (358) esp_image: segment 4: paddr=000c9118 vaddr=3ffb0b9c size=1359ch ( 79260) load[0m
+[0;32mI (387) esp_image: segment 5: paddr=000dc6bc vaddr=40080000 size=1a144h (106820) load[0m
+[0;32mI (446) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (446) boot: Disabling RNG early entropy source...[0m
+[0;32mI (456) cpu_start: Multicore app[0m
+[0;32mI (465) cpu_start: Pro cpu start user code[0m
+[0;32mI (465) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (465) app_init: Application information:[0m
+[0;32mI (465) app_init: Project name:     makerfab_DW3000[0m
+[0;32mI (469) app_init: App version:      1[0m
+[0;32mI (473) app_init: Compile time:     Aug 15 2025 05:47:22[0m
+[0;32mI (478) app_init: ELF file SHA256:  f234972b2...[0m
+[0;32mI (482) app_init: ESP-IDF:          v5.5-rc1-dirty[0m
+[0;32mI (487) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (491) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (495) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (499) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (505) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (510) heap_init: At 3FFC8538 len 00017AC8 (94 KiB): DRAM[0m
+[0;32mI (515) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (520) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (526) heap_init: At 4009A144 len 00005EBC (23 KiB): IRAM[0m
+[0;32mI (533) spi_flash: detected chip: generic[0m
+[0;32mI (535) spi_flash: flash io: dio[0m
+[0;33mW (538) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (551) main_task: Started on CPU0[0m
+[0;32mI (561) main_task: Calling app_main()[0m
+[1;31mE (971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (981) TWR: retry limit exceeded [0000000000000001][0m
+[0;33mW (41151) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (41161) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (41161) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (41161) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[1;31mE (107971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (107971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (107971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (107971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (131371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (131371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (131371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (131371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (254771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (308571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (308581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (308591) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (308591) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (323971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (349571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (362371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (369781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (370791) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (370981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (371171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (371371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (372381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (372781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (373381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (373581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (373781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (373981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (374191) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (374391) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (374581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (374991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (375181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (375371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (375581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (376181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (376371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (376581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (376791) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (376991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (377181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (377381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (377581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (377981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (378981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (379181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (379381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (379581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (380781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (380971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (380991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (381191) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (381381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (381571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (381981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (382181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (382391) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (382591) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (382781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (382991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (383191) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (383381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (383581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (383991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (393381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (393591) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (393771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (393781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (393781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (393981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (394191) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (394381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (394601) TWR: retry limit exceeded [0000000000000001][0m
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x400dda5a  PS      : 0x00060133  A0      : 0x800ddbc8  A1      : 0x3ffd5ed0  
+A2      : 0x55687a53  A3      : 0x3ffd9f08  A4      : 0x3ffd9f04  A5      : 0x3ffd9f00  
+A6      : 0x3ffd9efc  A7      : 0x0000cdcd  A8      : 0x3ffb0474  A9      : 0x959cedc0  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x00060120  A13     : 0x00060123  
+A14     : 0x00000032  A15     : 0x0000cdcd  SAR     : 0x00000017  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x959cedc0  LBEG    : 0x4000c349  LEND    : 0x4000c36b  LCOUNT  : 0xffffffff  
+
+
+Backtrace: 0x400dda57:0x3ffd5ed0 0x400ddbc5:0x3ffd5ef0 0x400de1b3:0x3ffd9f40 0x400eb27d:0x3ffd9fd0 0x400ea121:0x3ffda010 0x400ea1c6:0x3ffda0a0 0x400ea79c:0x3ffda0c0 0x400e90f2:0x3ffda0e0 0x40160733:0x3ffda100 0x400e97f2:0x3ffda120 0x400e985a:0x3ffda170 0x4008aec5:0x3ffda190
+
+
+
+
+ELF file SHA256: f234972b2
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5-rc1-dirty 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Aug 14 2025 06:41:50[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (34) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (38) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f42ch (128044) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f454 vaddr=3ff80000 size=00020h (    32) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=0002f47c vaddr=3ffb0000 size=00b9ch (  2972) load[0m
+[0;32mI (137) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=990f0h (626928) map[0m
+[0;32mI (358) esp_image: segment 4: paddr=000c9118 vaddr=3ffb0b9c size=1359ch ( 79260) load[0m
+[0;32mI (387) esp_image: segment 5: paddr=000dc6bc vaddr=40080000 size=1a144h (106820) load[0m
+[0;32mI (446) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (446) boot: Disabling RNG early entropy source...[0m
+[0;32mI (456) cpu_start: Multicore app[0m
+[0;32mI (465) cpu_start: Pro cpu start user code[0m
+[0;32mI (465) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (465) app_init: Application information:[0m
+[0;32mI (465) app_init: Project name:     makerfab_DW3000[0m
+[0;32mI (469) app_init: App version:      1[0m
+[0;32mI (473) app_init: Compile time:     Aug 15 2025 05:47:22[0m
+[0;32mI (478) app_init: ELF file SHA256:  f234972b2...[0m
+[0;32mI (482) app_init: ESP-IDF:          v5.5-rc1-dirty[0m
+[0;32mI (487) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (491) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (495) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (499) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (505) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (510) heap_init: At 3FFC8538 len 00017AC8 (94 KiB): DRAM[0m
+[0;32mI (515) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (520) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (526) heap_init: At 4009A144 len 00005EBC (23 KiB): IRAM[0m
+[0;32mI (533) spi_flash: detected chip: generic[0m
+[0;32mI (535) spi_flash: flash io: dio[0m
+[0;33mW (538) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (551) main_task: Started on CPU0[0m
+[0;32mI (561) main_task: Calling app_main()[0m
+[1;31mE (12971) TWR: RX timeout from [0000000000000001][0m
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x400dda5a  PS      : 0x00060d33  A0      : 0x800ddbc8  A1      : 0x3ffd5ed0  
+A2      : 0x6db204b6  A3      : 0x3ffd9f08  A4      : 0x3ffd9f04  A5      : 0x3ffd9f00  
+A6      : 0x3ffd9efc  A7      : 0x0000cdcd  A8      : 0x3ffb0474  A9      : 0xf6c3174c  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x00060d20  A13     : 0x00060d23  
+A14     : 0x00000032  A15     : 0x0000cdcd  SAR     : 0x0000001b  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0xf6c3174c  LBEG    : 0x4000c349  LEND    : 0x4000c36b  LCOUNT  : 0xffffffff  
+
+
+Backtrace: 0x400dda57:0x3ffd5ed0 0x400ddbc5:0x3ffd5ef0 0x400de1b3:0x3ffd9f40 0x400eb27d:0x3ffd9fd0 0x400ea121:0x3ffda010 0x400ea1c6:0x3ffda0a0 0x400ea79c:0x3ffda0c0 0x400e90f2:0x3ffda0e0 0x40160733:0x3ffda100 0x400e97f2:0x3ffda120 0x400e985a:0x3ffda170 0x4008aec5:0x3ffda190
+
+
+
+
+ELF file SHA256: f234972b2
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5-rc1-dirty 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Aug 14 2025 06:41:50[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (34) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (38) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f42ch (128044) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f454 vaddr=3ff80000 size=00020h (    32) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=0002f47c vaddr=3ffb0000 size=00b9ch (  2972) load[0m
+[0;32mI (137) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=990f0h (626928) map[0m
+[0;32mI (358) esp_image: segment 4: paddr=000c9118 vaddr=3ffb0b9c size=1359ch ( 79260) load[0m
+[0;32mI (387) esp_image: segment 5: paddr=000dc6bc vaddr=40080000 size=1a144h (106820) load[0m
+[0;32mI (446) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (446) boot: Disabling RNG early entropy source...[0m
+[0;32mI (456) cpu_start: Multicore app[0m
+[0;32mI (465) cpu_start: Pro cpu start user code[0m
+[0;32mI (465) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (465) app_init: Application information:[0m
+[0;32mI (465) app_init: Project name:     makerfab_DW3000[0m
+[0;32mI (469) app_init: App version:      1[0m
+[0;32mI (473) app_init: Compile time:     Aug 15 2025 05:47:22[0m
+[0;32mI (478) app_init: ELF file SHA256:  f234972b2...[0m
+[0;32mI (482) app_init: ESP-IDF:          v5.5-rc1-dirty[0m
+[0;32mI (487) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (490) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (494) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (499) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (505) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (510) heap_init: At 3FFC8538 len 00017AC8 (94 KiB): DRAM[0m
+[0;32mI (515) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (520) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (526) heap_init: At 4009A144 len 00005EBC (23 KiB): IRAM[0m
+[0;32mI (533) spi_flash: detected chip: generic[0m
+[0;32mI (535) spi_flash: flash io: dio[0m
+[0;33mW (538) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (551) main_task: Started on CPU0[0m
+[0;32mI (561) main_task: Calling app_main()[0m
+[1;31mE (8361) TWR: RX timeout from [0000000000000001][0m
+[0;33mW (36111) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (36111) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (36121) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (36121) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (36121) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[1;31mE (42961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (42961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (42961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (42961) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (143961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (143961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (143961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (143961) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (283961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (283961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (283971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (283971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (398161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (398171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (398181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (398181) TWR: retry limit exceeded [0000000000000001][0m
+[0;33mW (475851) httpd_txrx: httpd_sock_err: error in send : 104[0m
+[0;33mW (475851) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475851) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475851) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475861) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475861) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475871) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475871) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475881) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475891) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475891) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475901) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475901) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475911) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475911) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475921) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475921) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475931) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475931) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475941) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475941) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475951) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475951) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475961) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475961) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475971) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475971) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475981) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475981) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475991) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (475991) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476001) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476001) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476011) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476021) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476021) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476031) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476031) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476041) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476041) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476051) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476051) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476061) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476061) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476071) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476071) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476081) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476081) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476091) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476091) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476101) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476101) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476111) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476111) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476121) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476121) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476131) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476141) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476141) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476151) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476151) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476161) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476161) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476171) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476171) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476181) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476181) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476191) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476191) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476201) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476201) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476211) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476211) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476221) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476221) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476231) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476231) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476241) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476241) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476251) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476251) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476261) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476271) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476271) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476281) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476281) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476291) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476291) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476301) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476301) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476311) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476311) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476321) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476321) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476331) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476331) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476341) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476341) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476351) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476351) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476361) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476361) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476371) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476371) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476381) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476391) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476391) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476401) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476401) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476411) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476411) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476421) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476421) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476431) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476431) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476441) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476441) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476451) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476451) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476461) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476461) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476471) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476471) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476481) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476481) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476491) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476491) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476501) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476501) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476511) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476521) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476521) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476531) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476531) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476541) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476541) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476551) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476551) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476561) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476561) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476571) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476571) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476581) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476581) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476591) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476591) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476601) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476601) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476611) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476611) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476621) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476621) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476631) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476641) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476641) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476651) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476651) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476661) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476661) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476671) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476671) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476681) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476681) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476691) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476691) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476701) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476701) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476711) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476711) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476721) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476721) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476731) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476731) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476741) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476741) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476751) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476751) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476761) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476771) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476771) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476781) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476781) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476791) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476791) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476801) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476801) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476811) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476811) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476821) httpd_txrx: httpd_sock_err: error in send : 128[0m
+[0;33mW (476821) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[1;31mE (476831) httpd: httpd_accept_conn: error in accept (128)[0m
+[0;33mW (476831) httpd: httpd_server: error accepting new connection[0m
+[0;33mW (505061) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (505071) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (505071) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (506061) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (506071) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[1;31mE (522961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (522971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (522981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (522981) TWR: retry limit exceeded [0000000000000001][0m
+[0;33mW (608711) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (608711) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (608711) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[1;31mE (806561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (884961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (884961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (884961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (884961) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1418561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1418561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1418571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1418571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1444161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1538961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1538961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1538961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1538961) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1548761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1578761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1578771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1578771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1578771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1615761) TWR: RX timeout from [0000000000000001][0m
+[0;33mW (1660621) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (1660621) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (1660621) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (1661621) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (1661621) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (1661621) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[1;31mE (1677161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1677161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1677161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1677161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1790761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1790761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1790761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1790761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1823961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1823971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1823971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1823971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1954161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1954161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1954171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1954171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (1979761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (1979761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2023161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2023161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2023171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2023171) TWR: retry limit exceeded [0000000000000001][0m
+[0;33mW (2035721) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (2035731) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (2035731) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (2035731) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (2035741) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (2035741) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[1;31mE (2037361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2037361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2037361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2037361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2050161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2050171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2050171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2050171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2556761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2556761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2556761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2556761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2656161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2656161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2656171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2656171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2667361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2667371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2667381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2667381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2795161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2795171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2795171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2795171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2796961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2796971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2796981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2796981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2809761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2809771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2809781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2809781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2831161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2831161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2831171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2831171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2971361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2971361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2971361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2971361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (2975161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2975171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2975171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (2975171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3042161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3042161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3042161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3042161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3074361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3079161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3079161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3079161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3079161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3087161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3087161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3087161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3087161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3155961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3155971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3155981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3155981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3277761) TWR: RX timeout from [0000000000000001][0m
+[0;33mW (3283181) httpd_uri: httpd_uri: URI '/apple-touch-icon-precomposed.png' not found[0m
+[0;33mW (3283181) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI[0m
+[0;33mW (3283211) httpd_uri: httpd_uri: URI '/apple-touch-icon.png' not found[0m
+[0;33mW (3283211) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI[0m
+[0;33mW (3283221) httpd_uri: httpd_uri: URI '/favicon.ico' not found[0m
+[0;33mW (3283221) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI[0m
+[0;33mW (3331131) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (3331131) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (3331131) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;33mW (3331141) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[1;31mE (3335361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3335371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3335381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3335381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3415761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3415761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3415771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3415771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3422961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3422961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3422971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3422971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3468761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3468761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3468761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3468761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3603561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3716561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3716571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3716571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3716571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3747761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3747771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3747771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3747771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3752361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3752371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3752371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3752371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3757161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3757171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3757171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3757171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3765161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3765161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3765161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3765161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3846761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3846761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3846771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3846771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3931361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3931371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3931371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3931371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3958361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3958361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3964761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3964761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3964771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3964771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3964961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3964971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3964981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3964981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3965161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3965361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3965561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3965761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3965961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3965971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3966161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3966361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3966561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3966761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3966961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3966971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3967161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3967361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3967561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3967761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3967961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3967981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3968161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3968361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3968561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3968761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3968961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3968971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3969161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3969361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3969561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3969761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3969961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3969971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3970161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3970361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3970561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3970761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3970961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3970961) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3971161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3971361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3971561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3971761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3971961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3971971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3972161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3972361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3972561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3972761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3972961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3972971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3973161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3973361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3973561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3973761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3973961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3973961) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3974161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3974361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3974561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3974761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3974961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3974981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3975161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3975361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3975561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3975761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3975961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3975981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3976161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3976361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3976561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3976761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3976961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3976971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3977161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3977361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3977561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3977761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3977961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3977971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3978161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3978361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3978561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3978761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3978961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3978981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3979161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3979361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3979561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3979761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3979961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3979981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3980161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3980361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3980561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3980761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3980961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3980971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3981161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3981361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3981561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3981761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3981961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3981981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3982161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3982361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3982561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3982761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3982961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3982971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3983161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3983361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3983561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3983761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3983961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3983981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3984161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3984361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3984561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3984761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3984961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3984981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3985161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3985361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3985561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3985761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3985961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3985981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3986161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3986361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3986561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3986761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3986961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3986971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3987161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3987361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3987561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3987761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3987961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3987981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3988161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3988361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3988561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3988761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3988961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3988971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3989161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3989361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3989561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3989761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3989961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3989971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3990161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3990361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3990561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3990761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3990961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3990971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3991161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3991361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3991561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3991761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3991961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3991971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3992161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3992361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3992561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3992761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3992961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3992981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3993161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3993361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3993561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3993761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3993961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3993971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3994161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3994361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3994561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3994761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3994961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3994971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3995161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3995361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3995561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3995761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3995961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3995981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3996161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3996361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3996561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3996761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3996961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3996981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3997161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3997361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3997561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3997761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3997961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3997971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3998161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3998361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3998561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3998761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3998961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3998971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3999161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3999361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3999561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3999761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (3999961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (3999981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4000161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4000361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4000561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4000761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4000961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4000971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4001161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4001361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4001561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4001761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4001961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4001981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4002161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4002361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4002561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4002761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4002961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4002981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4003161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4003361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4003561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4003761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4003961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4003971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4004161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4004361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4004561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4004761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4004961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4004981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4005161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4005361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4005561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4005761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4005961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4005981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4006161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4006361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4006561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4006761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4006961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4006971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4007161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4007361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4007561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4007761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4007961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4007971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4008161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4008361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4008561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4008761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4008961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4008971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4009161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4009361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4009561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4009761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4009961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4009961) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4010161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4010361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4010561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4010761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010761) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4010961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4010971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4011161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4011361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4011561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4011761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4011961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4011971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4012161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4012361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4012561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4012761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4012961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4012971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4013161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4013361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4013561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4013761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4013961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4013971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4014161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4014361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4014561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4014761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4014961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4014971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4015161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015161) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4015361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4015561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4015761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4015961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4015971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4016161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4016361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016361) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4016561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4016761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4016961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4016971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4017161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4017361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4017561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4017761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4017961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4017971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4018161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4018361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4018561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4018761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4018961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4018961) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4019161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4019361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4019561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4019761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019791) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019791) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4019961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4019971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4020161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4020361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4020561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020561) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020561) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4020761) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4020961) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4020971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4021161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4021161) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4021171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4021171) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4021361) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4021371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4021381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (4021381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (4021561) TWR: RX timeout from [0000000000000001][0m
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x400dda5a  PS      : 0x00060f33  A0      : 0x800ddbc8  A1      : 0x3ffd5e40  
+A2      : 0x1a85983c  A3      : 0x3ffd9e78  A4      : 0x3ffd9e74  A5      : 0x3ffd9e70  
+A6      : 0x3ffd9e6c  A7      : 0x0000cdcd  A8      : 0x3ffb0474  A9      : 0xaa116564  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x00060f20  A13     : 0x00060f23  
+A14     : 0x00000031  A15     : 0x0000cdcd  SAR     : 0x0000001b  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0xaa116564  LBEG    : 0x4000c349  LEND    : 0x4000c36b  LCOUNT  : 0xffffffff  
+
+
+Backtrace: 0x400dda57:0x3ffd5e40 0x400ddbc5:0x3ffd5e60 0x400de1b3:0x3ffd9eb0 0x400eb27d:0x3ffd9f40 0x400ea121:0x3ffd9f80 0x400ea1c6:0x3ffda010 0x400ea79c:0x3ffda030 0x400e90f2:0x3ffda050 0x40160733:0x3ffda070 0x400e97f2:0x3ffda090 0x400e985a:0x3ffda0e0 0x4008aec5:0x3ffda100
+
+
+
+
+ELF file SHA256: f234972b2
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5-rc1-dirty 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Aug 14 2025 06:41:50[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (34) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (38) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (65) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (78) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f42ch (128044) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f454 vaddr=3ff80000 size=00020h (    32) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=0002f47c vaddr=3ffb0000 size=00b9ch (  2972) load[0m
+[0;32mI (137) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=990f0h (626928) map[0m
+[0;32mI (358) esp_image: segment 4: paddr=000c9118 vaddr=3ffb0b9c size=1359ch ( 79260) load[0m
+[0;32mI (387) esp_image: segment 5: paddr=000dc6bc vaddr=40080000 size=1a144h (106820) load[0m
+[0;32mI (446) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (446) boot: Disabling RNG early entropy source...[0m
+[0;32mI (456) cpu_start: Multicore app[0m
+[0;32mI (465) cpu_start: Pro cpu start user code[0m
+[0;32mI (465) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (465) app_init: Application information:[0m
+[0;32mI (465) app_init: Project name:     makerfab_DW3000[0m
+[0;32mI (469) app_init: App version:      1[0m
+[0;32mI (473) app_init: Compile time:     Aug 15 2025 05:47:22[0m
+[0;32mI (478) app_init: ELF file SHA256:  f234972b2...[0m
+[0;32mI (482) app_init: ESP-IDF:          v5.5-rc1-dirty[0m
+[0;32mI (487) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (490) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (494) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (499) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (505) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (510) heap_init: At 3FFC8538 len 00017AC8 (94 KiB): DRAM[0m
+[0;32mI (515) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (520) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (526) heap_init: At 4009A144 len 00005EBC (23 KiB): IRAM[0m
+[0;32mI (533) spi_flash: detected chip: generic[0m
+[0;32mI (535) spi_flash: flash io: dio[0m
+[0;33mW (538) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (551) main_task: Started on CPU0[0m
+[0;32mI (561) main_task: Calling app_main()[0m
+[1;31mE (9771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (52971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (52971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (52971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (52971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (63571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (63571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (63571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (63571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (63771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (63771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (63781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (63781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (63971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (63981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (63991) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (63991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (64171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64191) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64191) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (64371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64391) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64391) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (64571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (64771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64791) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64791) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (64971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (64971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (65171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65191) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65191) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (65371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (65571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (65771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (65971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65991) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (65991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (66171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (66371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (66571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (66771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (66971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (66981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (67171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (67371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (67571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67591) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67591) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (67771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (67971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67991) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (67991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (68171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68191) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68191) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (68371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (68571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (68771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (68971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (68971) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (69171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (69371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (69571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (69771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69791) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69791) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (69971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69991) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (69991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (70171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (70371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (70571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (70771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70791) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70791) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (70971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (70981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (71171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (71371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (71571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71571) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (71771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71771) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (71971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71991) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (71991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (72171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72191) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (72371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (72571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72591) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72591) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (72771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72791) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72791) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (72971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72991) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (72991) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (73171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73181) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (73371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73371) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (73571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73571) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73581) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73581) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (73771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73771) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73781) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73781) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (73971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73971) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73981) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (73981) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (74171) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (74181) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (74191) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (74191) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (74371) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (74381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (74381) TWR: RX timeout from [0000000000000001][0m
+[1;31mE (74381) TWR: retry limit exceeded [0000000000000001][0m
+[1;31mE (74571) TWR: RX timeout fro
