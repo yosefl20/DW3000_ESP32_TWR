@@ -15,6 +15,7 @@
 #include "dwproto.h"
 #include "ranging.h"
 #include "platform/dwmac_task.h"
+#include "dwtime.h"
 
 #include "web_interface.h"   // uwb_cfg_t + extern g_cfg (comes from your header)
 #include "kinematics.h"      // kinematics_push_sample()
@@ -34,6 +35,7 @@ static volatile bool g_twr_inflight = false;
 static uint16_t s_prev_pan = 0, s_prev_mac = 0;
 static uint16_t s_prev_ant = 0;
 static uint16_t s_prev_tpd = 0;
+static uint8_t  s_prev_mode = 0xFF;
 
 static inline uint16_t effective_ant_delay(void)
 {
@@ -41,14 +43,42 @@ static inline uint16_t effective_ant_delay(void)
     return (g_cfg.ant_delay == 0) ? DWPHY_ANTENNA_DELAY : g_cfg.ant_delay;
 }
 
-static void twr_done_cb(uint64_t src, uint64_t dst, uint16_t dist_cm, uint16_t seq)
+static void twr_done_cb(const twr_report_t *report)
 {
-    // log outside IRQ heavy path
-    ESP_LOGI(TAG, "TWR Done src=0x%04X dst=0x%04X dist=%u cm seq=%u",
-             (uint16_t)src, (uint16_t)dst, dist_cm, seq);
+    if (!report) {
+        return;
+    }
 
-    // forward to kinematics
-    kinematics_push_sample((float)dist_cm, xTaskGetTickCount());
+    if (!report->valid) {
+        ESP_LOGW(TAG, "TWR #%u invalid result src=0x%04X dst=0x%04X",
+                 (unsigned)report->sequence,
+                 (uint16_t)report->src,
+                 (uint16_t)report->dst);
+        g_twr_inflight = false;
+        return;
+    }
+
+    const float tof_ns = (float)(report->tof_ps / 1000.0);
+    const float round_init_us = report->round_trip_init_dtu ? (float)DTU_TO_US((double)report->round_trip_init_dtu) : 0.f;
+    const float round_resp_us = report->round_trip_resp_dtu ? (float)DTU_TO_US((double)report->round_trip_resp_dtu) : 0.f;
+    const float reply_init_us = report->reply_delay_init_dtu ? (float)DTU_TO_US((double)report->reply_delay_init_dtu) : 0.f;
+    const float reply_resp_us = report->reply_delay_resp_dtu ? (float)DTU_TO_US((double)report->reply_delay_resp_dtu) : 0.f;
+
+    ESP_LOGI(TAG,
+             "TWR #%u %s src=0x%04X dst=0x%04X dist=%u cm tof=%.6f ns round=%.3f/%.3f us reply=%.3f/%.3f us clockOff=%.6f",
+             (unsigned)report->sequence,
+             report->single_sided ? "SS" : "DS",
+             (uint16_t)report->src,
+             (uint16_t)report->dst,
+             report->distance_cm,
+             tof_ns,
+             round_init_us,
+             round_resp_us,
+             reply_init_us,
+             reply_resp_us,
+             report->clock_offset_ratio);
+
+    kinematics_push_sample(report, xTaskGetTickCount());
     g_twr_inflight = false;
 }
 
@@ -79,10 +109,13 @@ static void apply_antenna_if_changed(void)
 
 static void apply_processing_if_changed(void)
 {
-    if (g_cfg.twr_processing_delay_us != s_prev_tpd) {
-        twr_init(g_cfg.twr_processing_delay_us, false);
+    bool send_report = (g_cfg.twr_mode == UWB_TWR_MODE_DS);
+    if (g_cfg.twr_processing_delay_us != s_prev_tpd || g_cfg.twr_mode != s_prev_mode) {
+        twr_init(g_cfg.twr_processing_delay_us, send_report);
         s_prev_tpd = g_cfg.twr_processing_delay_us;
-        ESP_LOGI(TAG, "Re-init TWR with processing delay: %u us", s_prev_tpd);
+        s_prev_mode = g_cfg.twr_mode;
+        ESP_LOGI(TAG, "Re-init TWR: delay=%u us mode=%s", s_prev_tpd,
+                 send_report ? "DS" : "SS");
     }
 }
 
@@ -102,7 +135,12 @@ static void tag_task(void *arg)
         if (!g_twr_inflight && (now - last_start) >= min_period) {
             g_twr_inflight = true;
             last_start = now;
-            twr_start_ss(g_cfg.remote_id);
+            bool use_ds = (g_cfg.twr_mode == UWB_TWR_MODE_DS);
+            bool ok = use_ds ? twr_start(g_cfg.remote_id)
+                             : twr_start_ss(g_cfg.remote_id);
+            if (!ok) {
+                g_twr_inflight = false;
+            }
         }
         vTaskDelay(pdMS_TO_TICKS(10));
     }
@@ -143,9 +181,10 @@ esp_err_t uwb_core_init(void)
     s_prev_mac = g_cfg.mac16;
     s_prev_ant = effective_ant_delay();
     s_prev_tpd = g_cfg.twr_processing_delay_us;
+    s_prev_mode = g_cfg.twr_mode;
 
     // TWR setup (must match on both peers)
-    twr_init(g_cfg.twr_processing_delay_us, false);
+    twr_init(g_cfg.twr_processing_delay_us, (g_cfg.twr_mode == UWB_TWR_MODE_DS));
     twr_set_observer(twr_done_cb);
 
     return ESP_OK;

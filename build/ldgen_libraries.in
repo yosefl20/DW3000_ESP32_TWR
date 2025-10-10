@@ -163,8 +163,8 @@ $<TARGET_FILE:__idf_decadriver>
 $<TARGET_FILE:idf::kinematics>
 $<TARGET_FILE:__idf_web_interface>
 $<TARGET_FILE:__idf_kinematics>
+$<TARGET_FILE:__idf_libdeca>
 $<TARGET_FILE:idf::web_interface>
 $<TARGET_FILE:idf::uwb_core>
-$<TARGET_FILE:__idf_libdeca>
 $<TARGET_FILE:idf::main>
 $<TARGET_FILE:__idf_uwb_core>

@@ -3,5 +3,5 @@ source "C:/Users/Hugo/esp/v5.5-rc1/esp-idf/components/esp_app_format/Kconfig.pro
 source "C:/Users/Hugo/esp/v5.5-rc1/esp-idf/components/esp_rom/Kconfig.projbuild"
 source "C:/Users/Hugo/esp/v5.5-rc1/esp-idf/components/esptool_py/Kconfig.projbuild"
 source "C:/Users/Hugo/esp/v5.5-rc1/esp-idf/components/partition_table/Kconfig.projbuild"
-source "C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/components/dw3000_decadriver_source/platform/esp-idf/decadriver/Kconfig.projbuild"
-source "C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/components/libdeca/Kconfig.projbuild"
+source "C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/components/dw3000_decadriver_source/platform/esp-idf/decadriver/Kconfig.projbuild"
+source "C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/components/libdeca/Kconfig.projbuild"

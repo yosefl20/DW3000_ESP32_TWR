@@ -1,4 +1,4 @@
-# Install script for directory: C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/components/dw3000_decadriver_source/platform/esp-idf/decadriver
+# Install script for directory: C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/components/dw3000_decadriver_source/platform/esp-idf/decadriver
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

@@ -1,6 +1,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
+#include <math.h>
+#include <stdio.h>
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -8,6 +10,7 @@
 
 #include "kinematics.h"
 #include "web_interface.h"   // extern uwb_cfg_t g_cfg
+#include "dwtime.h"
 
 /* ===== Edge Impulse serial CSV forwarder (internal) ===== */
 /* Enable at build-time without touching main.c */
@@ -24,35 +27,74 @@ typedef struct {
     TickType_t last_pub;
     TickType_t period_ticks;
     bool header_printed;
+    uint16_t last_seq;
 } kin_fwd_t;
 
 static kin_fwd_t s_fwd = {
     .enabled = KIN_EI_FWD_ENABLE ? true : false,
     .last_pub = 0,
     .period_ticks = (KIN_EI_FWD_HZ > 0) ? pdMS_TO_TICKS(1000 / KIN_EI_FWD_HZ) : pdMS_TO_TICKS(50),
-    .header_printed = false
+    .header_printed = false,
+    .last_seq = UINT16_MAX
 };
 
-/* Optional private helpers (kept static, no header exposure) */
 static inline void kin_fwd_print_header(void) {
     if (!s_fwd.header_printed) {
-        // Keep it simple: timestamp since task start (s), plus smoothed position (cm)
-        // You can add live_spd (cm/s) and live_acc (cm/s^2) next if desired.
-        printf("timestamp_s,range_cm\n");
+        printf("timestamp_s,seq,mode,range_cm,range_raw_cm,velocity_cm_s,acceleration_cm_s2,tof_ns,round_init_us,round_resp_us,reply_init_us,reply_resp_us,clock_offset\n");
         s_fwd.header_printed = true;
         fflush(stdout);
     }
 }
 
-static inline void kin_fwd_maybe_emit(float tsec, float pos_cm) {
-    if (!s_fwd.enabled) return;
+static inline float dtu_to_usf(uint32_t v) {
+    return (float)DTU_TO_US((double)v);
+}
+
+static inline float tof_ps_to_ns(double ps) {
+    return (float)(ps / 1000.0);
+}
+
+typedef struct {
+    float raw_cm;
+    TickType_t ticks;
+    twr_report_t report;
+} sample_t;
+
+static inline void kin_fwd_maybe_emit(float tsec, float pos_cm, float spd_cm,
+                                      float acc_cm, const sample_t *sample) {
+    if (!s_fwd.enabled || !sample) return;
+    const twr_report_t *r = &sample->report;
+    if (!r->valid) return;
+
     TickType_t now = xTaskGetTickCount();
-    if (now - s_fwd.last_pub < s_fwd.period_ticks) return;
+    bool new_seq = (r->sequence != s_fwd.last_seq);
+    if (!new_seq && (now - s_fwd.last_pub < s_fwd.period_ticks)) return;
+
+    if (new_seq) s_fwd.last_seq = r->sequence;
     s_fwd.last_pub = now;
 
     kin_fwd_print_header();
-    // CSV line: Edge Impulse Data Forwarder will map the columns interactively
-    printf("%.6f,%.3f\n", tsec, pos_cm);
+
+    float tof_ns = r->valid ? tof_ps_to_ns(r->tof_ps) : 0.0f;
+    float round_init_us = r->round_trip_init_dtu ? dtu_to_usf(r->round_trip_init_dtu) : 0.0f;
+    float round_resp_us = r->round_trip_resp_dtu ? dtu_to_usf(r->round_trip_resp_dtu) : 0.0f;
+    float reply_init_us = r->reply_delay_init_dtu ? dtu_to_usf(r->reply_delay_init_dtu) : 0.0f;
+    float reply_resp_us = r->reply_delay_resp_dtu ? dtu_to_usf(r->reply_delay_resp_dtu) : 0.0f;
+
+    printf("%.6f,%u,%u,%.3f,%.3f,%.3f,%.3f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n",
+           tsec,
+           (unsigned)r->sequence,
+           r->single_sided ? 0u : 1u,
+           pos_cm,
+           sample->raw_cm,
+           spd_cm,
+           acc_cm,
+           tof_ns,
+           round_init_us,
+           round_resp_us,
+           reply_init_us,
+           reply_resp_us,
+           r->clock_offset_ratio);
     fflush(stdout);
 }
 
@@ -63,37 +105,133 @@ volatile float live_spd= 0.f;
 volatile float live_acc= 0.f;
 
 /* ===== incoming (distance,ticks) queue ===== */
-typedef struct { float cm; TickType_t ticks; } sample_t;
 static QueueHandle_t s_q = NULL;
 
-/* ===== exponential (recursive) moving average =====
-   y[n] = y[n-1] + alpha * (x[n] - y[n-1])
-   alpha in (0,1]; larger alpha = faster response, less smoothing. */
+/* ===== Kalman filter utilities (constant-acceleration model) ===== */
 typedef struct {
-    float y;
-    bool  init;
-} ema_t;
+    bool init;
+    float x[3];
+    float P[3][3];
+} kalman_t;
 
-static inline float ema_update(ema_t* f, float x, float alpha)
+static inline float clamp_min(float v, float minv)
 {
-    if (!f->init) {
-        f->init = true;
-        f->y = x;
-    } else {
-        f->y += alpha * (x - f->y);
-    }
-    return f->y;
+    return (v < minv) ? minv : v;
 }
 
-/* Map UI window ±k (original 2k+1 boxcar) to an EMA step.
-   Using alpha = 1/N approximates the inertia of an N-point SMA
-   but is O(1) time and O(1) memory. */
-static inline float alpha_from_k(uint8_t k)
+static void kalman_reset(kalman_t *kf, float position, float meas_var)
 {
-    int N = 2 * (int)k + 1;       // 1,3,5,..., up to 17 in your UI
-    if (N < 1)  N = 1;
-    if (N > 17) N = 17;
-    return 1.0f / (float)N;
+    memset(kf, 0, sizeof(*kf));
+    kf->x[0] = position;
+    kf->P[0][0] = clamp_min(meas_var, 1.0f);
+    kf->P[1][1] = 10000.0f;
+    kf->P[2][2] = 10000.0f;
+    kf->init = true;
+}
+
+static void kalman_predict(kalman_t *kf, float dt, float accel_noise)
+{
+    const float dt2 = dt * dt;
+    const float dt3 = dt2 * dt;
+    const float dt4 = dt3 * dt;
+
+    const float x0 = kf->x[0] + kf->x[1] * dt + 0.5f * kf->x[2] * dt2;
+    const float x1 = kf->x[1] + kf->x[2] * dt;
+    const float x2 = kf->x[2];
+    kf->x[0] = x0;
+    kf->x[1] = x1;
+    kf->x[2] = x2;
+
+    const float F[3][3] = {
+        {1.f, dt, 0.5f * dt2},
+        {0.f, 1.f, dt},
+        {0.f, 0.f, 1.f},
+    };
+
+    float FP[3][3];
+    for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) {
+            FP[i][j] = F[i][0] * kf->P[0][j]
+                     + F[i][1] * kf->P[1][j]
+                     + F[i][2] * kf->P[2][j];
+        }
+    }
+
+    const float Ft[3][3] = {
+        {1.f, 0.f, 0.f},
+        {dt, 1.f, 0.f},
+        {0.5f * dt2, dt, 1.f},
+    };
+
+    float newP[3][3];
+    for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) {
+            newP[i][j] = FP[i][0] * Ft[j][0]
+                       + FP[i][1] * Ft[j][1]
+                       + FP[i][2] * Ft[j][2];
+        }
+    }
+
+    const float q = clamp_min(accel_noise, 1e-3f);
+    const float Q[3][3] = {
+        {0.25f * dt4 * q, 0.5f * dt3 * q, 0.5f * dt2 * q},
+        {0.5f  * dt3 * q,        dt2 * q,        dt * q},
+        {0.5f  * dt2 * q,        dt * q,          1.f * q},
+    };
+
+    for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) {
+            kf->P[i][j] = newP[i][j] + Q[i][j];
+        }
+    }
+}
+
+static void kalman_update(kalman_t *kf, float measurement, float meas_var)
+{
+    const float y = measurement - kf->x[0];
+    const float S = clamp_min(kf->P[0][0] + meas_var, 1e-3f);
+    const float K0 = kf->P[0][0] / S;
+    const float K1 = kf->P[1][0] / S;
+    const float K2 = kf->P[2][0] / S;
+
+    kf->x[0] += K0 * y;
+    kf->x[1] += K1 * y;
+    kf->x[2] += K2 * y;
+
+    const float P00 = kf->P[0][0];
+    const float P01 = kf->P[0][1];
+    const float P02 = kf->P[0][2];
+    const float P11 = kf->P[1][1];
+    const float P12 = kf->P[1][2];
+    const float P22 = kf->P[2][2];
+
+    kf->P[0][0] = P00 - K0 * P00;
+    kf->P[0][1] = P01 - K0 * P01;
+    kf->P[0][2] = P02 - K0 * P02;
+    kf->P[1][0] = kf->P[0][1];
+    kf->P[1][1] = P11 - K1 * P01;
+    kf->P[1][2] = P12 - K1 * P02;
+    kf->P[2][0] = kf->P[0][2];
+    kf->P[2][1] = kf->P[1][2];
+    kf->P[2][2] = P22 - K2 * P02;
+}
+
+static inline float meas_variance_from_cfg(void)
+{
+    const float base = 100.0f; // (10 cm)^2
+    float scale = powf(2.0f, (float)g_cfg.k_pos);
+    float var = base * scale;
+    return clamp_min(var, 1.0f);
+}
+
+static inline float process_noise_from_cfg(void)
+{
+    const float base = 50.0f; // jerk intensity (cm/s^3)
+    float expo = ((float)g_cfg.k_spd + (float)g_cfg.k_acc) * 0.5f;
+    float denom = powf(2.0f, expo);
+    if (denom < 1.0f) denom = 1.0f;
+    float q = base / denom;
+    return clamp_min(q, 1e-3f);
 }
 
 /* ===== history ring for plotting =====
@@ -135,76 +273,81 @@ static void kinematics_task(void *arg)
 {
     const float tick_s = portTICK_PERIOD_MS / 1000.0f;
 
-    // EMA state per metric
-    ema_t f_pos = {0};
-    ema_t f_spd = {0};
-    ema_t f_acc = {0};
-
-    float last_pos   = 0.f;
-    float last_spd   = 0.f;
-    TickType_t t0    = xTaskGetTickCount();
+    kalman_t kf = {0};
+    TickType_t t0 = 0;
+    bool have_origin = false;
     TickType_t last_ticks = 0;
 
     for (;;) {
-        // Current alpha from UI (recomputed each loop in case user changes k)
-        const float a_pos = alpha_from_k(g_cfg.k_pos);
-        const float a_spd = alpha_from_k(g_cfg.k_spd);
-        const float a_acc = alpha_from_k(g_cfg.k_acc);
-
         sample_t s;
         if (xQueueReceive(s_q, &s, pdMS_TO_TICKS(50)) != pdTRUE) {
             continue;
         }
 
-        const float tsec = (float)(s.ticks - t0) * tick_s;
-
-        // Position: EMA over raw distance (cm)
-        const float pos_sm = ema_update(&f_pos, s.cm, a_pos);
-
-        // Speed: finite diff of smoothed pos, then EMA
-        float spd_inst = 0.f;
-        float acc_inst = 0.f;
-
-        if (last_ticks != 0) {
-            const float dt = (float)(s.ticks - last_ticks) * tick_s;
-            if (dt > 0.f) {
-                spd_inst = (pos_sm - last_pos) / dt;      // cm/s
-                acc_inst = (spd_inst - last_spd) / dt;    // cm/s^2
-            }
+        if (!have_origin) {
+            t0 = s.ticks;
+            have_origin = true;
         }
 
-        const float spd_sm = ema_update(&f_spd, spd_inst, a_spd);
-        const float acc_sm = ema_update(&f_acc, acc_inst, a_acc);
+        const float tsec = (float)(s.ticks - t0) * tick_s;
+        const float measurement = s.raw_cm;
+        const float meas_var = meas_variance_from_cfg();
 
-        /* publish live */
+        if (!kf.init) {
+            kalman_reset(&kf, measurement, meas_var);
+            last_ticks = s.ticks;
+
+            live_t   = tsec;
+            live_pos = measurement;
+            live_spd = 0.f;
+            live_acc = 0.f;
+
+            kin_fwd_maybe_emit(tsec, measurement, 0.f, 0.f, &s);
+            hist_push(tsec, measurement, 0.f, 0.f);
+            continue;
+        }
+
+        TickType_t delta_ticks = s.ticks - last_ticks;
+        last_ticks = s.ticks;
+        float dt = (float)delta_ticks * tick_s;
+        if (dt <= 0.f) dt = tick_s;
+
+        const float q = process_noise_from_cfg();
+        kalman_predict(&kf, dt, q);
+        kalman_update(&kf, measurement, meas_var);
+
+        const float pos_sm = kf.x[0];
+        const float spd_sm = kf.x[1];
+        const float acc_sm = kf.x[2];
+
         live_t   = tsec;
         live_pos = pos_sm;
         live_spd = spd_sm;
         live_acc = acc_sm;
 
-        /* emit a CSV line for Edge Impulse, at KIN_EI_FWD_HZ */
-        kin_fwd_maybe_emit(tsec, pos_sm);
-
-        /* store in history for plotting */
+        kin_fwd_maybe_emit(tsec, pos_sm, spd_sm, acc_sm, &s);
         hist_push(tsec, pos_sm, spd_sm, acc_sm);
-
-        last_pos   = pos_sm;
-        last_spd   = spd_sm;
-        last_ticks = s.ticks;
     }
 }
 
 void kinematics_init(void)
 {
     s_q = xQueueCreate(32, sizeof(sample_t));
+    s_fwd.last_pub = 0;
+    s_fwd.header_printed = false;
+    s_fwd.last_seq = UINT16_MAX;
     /* Pin to core 1 (Wi-Fi usually runs on core 0 on S3) */
     xTaskCreatePinnedToCore(kinematics_task, "kin", 4096, NULL, 3, NULL, 1);
 }
 
-void kinematics_push_sample(float cm, TickType_t ticks)
+void kinematics_push_sample(const twr_report_t *report, TickType_t ticks)
 {
-    if (!s_q) return;
-    sample_t s = { .cm = cm, .ticks = ticks };
+    if (!s_q || !report || !report->valid) return;
+    sample_t s = {
+        .raw_cm = (float)report->distance_cm,
+        .ticks = ticks,
+        .report = *report
+    };
     (void)xQueueSend(s_q, &s, 0);
 }
 

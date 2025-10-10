@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "freertos/FreeRTOS.h"
+#include "ranging.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,7 +16,7 @@ extern volatile float live_acc;
 
 /* Init/ingest entry points (you already call these) */
 void kinematics_init(void);
-void kinematics_push_sample(float cm, TickType_t ticks);
+void kinematics_push_sample(const twr_report_t *report, TickType_t ticks);
 
 typedef struct { float t, pos, spd, acc; } kin_sample_t;
 size_t kin_copy_recent(kin_sample_t *out, size_t max, float seconds_back);

@@ -6,8 +6,6 @@
 #include "uwb_core.h"        // uwb_core_init(), uwb_core_start()
 #include "kinematics.h"      // kinematics_init()
 
-#include "web_interface.h"  // for uwb_cfg_t
-
 // The one and only definition:
 uwb_cfg_t g_cfg = {
     .panid = 0x1234,
@@ -15,6 +13,7 @@ uwb_cfg_t g_cfg = {
     .remote_id = 0x0001,
     .twr_processing_delay_us = 800,
     .ant_delay = 0,
+    .twr_mode = UWB_TWR_MODE_DS,
     .role = 0,     // 0=ANCHOR, 1=TAG
     .k_pos = 1,
     .k_spd = 1,

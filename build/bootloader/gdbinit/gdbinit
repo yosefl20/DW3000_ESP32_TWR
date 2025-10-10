@@ -1,2 +1,2 @@
-source C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/build/bootloader/gdbinit/symbols
-source C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/build/bootloader/gdbinit/connect
+source C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/build/bootloader/gdbinit/symbols
+source C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/build/bootloader/gdbinit/connect

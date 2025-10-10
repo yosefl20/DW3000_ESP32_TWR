@@ -1,4 +1,4 @@
-# Install script for directory: C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/components/web_interface
+# Install script for directory: C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/components/web_interface
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

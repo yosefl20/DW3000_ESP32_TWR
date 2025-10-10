@@ -10,18 +10,18 @@ if(NOT EXISTS "C:/Users/Hugo/esp/v5.5-rc1/esp-idf/components/bootloader/subproje
   file(MAKE_DIRECTORY "C:/Users/Hugo/esp/v5.5-rc1/esp-idf/components/bootloader/subproject")
 endif()
 file(MAKE_DIRECTORY
-  "C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/build/bootloader"
-  "C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/build/bootloader-prefix"
-  "C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/build/bootloader-prefix/tmp"
-  "C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/build/bootloader-prefix/src/bootloader-stamp"
-  "C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/build/bootloader-prefix/src"
-  "C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/build/bootloader-prefix/src/bootloader-stamp"
+  "C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/build/bootloader"
+  "C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/build/bootloader-prefix"
+  "C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/build/bootloader-prefix/tmp"
+  "C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/build/bootloader-prefix/src/bootloader-stamp"
+  "C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/build/bootloader-prefix/src"
+  "C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/build/bootloader-prefix/src/bootloader-stamp"
 )
 
 set(configSubDirs )
 foreach(subDir IN LISTS configSubDirs)
-    file(MAKE_DIRECTORY "C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/build/bootloader-prefix/src/bootloader-stamp/${subDir}")
+    file(MAKE_DIRECTORY "C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/build/bootloader-prefix/src/bootloader-stamp/${subDir}")
 endforeach()
 if(cfgdir)
-  file(MAKE_DIRECTORY "C:/Users/Hugo/PROJECTS_ESP32/makerfab_DW3000/build/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
+  file(MAKE_DIRECTORY "C:/Users/Hugo/PROJECTS_ESP32/DW3000_ESP32_TWR_MAKERFAB/build/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
 endif()

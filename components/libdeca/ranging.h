@@ -16,8 +16,31 @@
 #define TWR_OK_VALUE		 (UINT16_MAX - 1)
 #define TWR_MSG_GROUP		 0x20
 
-typedef void (*twr_cb_t)(uint64_t src, uint64_t dst, uint16_t dist,
-						 uint16_t num);
+typedef struct {
+        uint64_t src;
+        uint64_t dst;
+        bool     single_sided;
+        bool     initiator;
+        bool     reported;
+        bool     valid;
+        uint16_t sequence;
+        uint16_t distance_cm;
+        double   tof_dtu;
+        double   tof_ps;
+        float    clock_offset_ratio;
+        uint32_t poll_tx_ts;
+        uint32_t poll_rx_ts;
+        uint32_t resp_tx_ts;
+        uint32_t resp_rx_ts;
+        uint32_t final_tx_ts;
+        uint32_t final_rx_ts;
+        uint32_t round_trip_init_dtu;
+        uint32_t round_trip_resp_dtu;
+        uint32_t reply_delay_init_dtu;
+        uint32_t reply_delay_resp_dtu;
+} twr_report_t;
+
+typedef void (*twr_cb_t)(const twr_report_t *report);
 
 /** Initialize TWR with processing delay */
 void twr_init(uint32_t processing_delay_us, bool send_report);

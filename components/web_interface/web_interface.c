@@ -51,6 +51,7 @@ static const char* index_html =
 "  <label>REMOTE_ID: <input id='rid' type='number' min='0' max='65535'></label>"
 "  <label>TWR_PROCESSING_DELAY (us): <input id='tpd' type='number' min='200' max='5000'></label>"
 "  <label>ANTENNA_DELAY (dev units): <input id='ant' type='number' min='0' max='65535'></label>"
+"  <label>TWR_MODE: <select id='twrmode'><option value='1'>Double-Sided</option><option value='0'>Single-Sided</option></select></label>"
 "  <label>ROLE: <select id='role'><option value='1'>TAG</option><option value='0'>ANCHOR</option></select></label>"
 "  <label>k_pos: <input id='kpos' type='number' min='0' max='8'></label>"
 "  <label>k_spd: <input id='kspd' type='number' min='0' max='8'></label>"
@@ -79,6 +80,7 @@ static const char* index_html =
 "  $('rid').value  = c.remote_id;"
 "  $('tpd').value  = c.tpd;"
 "  $('ant').value  = c.ant;"
+"  $('twrmode').value = String(c.mode);"
 "  $('role').value = String(c.role);"
 "  $('kpos').value = c.k_pos;"
 "  $('kspd').value = c.k_spd;"
@@ -89,8 +91,8 @@ static const char* index_html =
 "  $('hdr').textContent='Device MAC16=0x'+hex+' (ROLE='+(j.role?'TAG':'ANCHOR')+')';"
 "}).catch(()=>{});"
 "function save(){const q=new URLSearchParams({"
-"  pan:$('pan').value,mac:$('mac').value,rid:$('rid').value,tpd:$('tpd').value,"
-"  ant:$('ant').value,role:$('role').value,kpos:$('kpos').value,kspd:$('kspd').value,kacc:$('kacc').value});"
+"  pan:$('pan').value,mac:$('mac').value,rid:$('rid').value,tpd:$('tpd').value," 
+"  ant:$('ant').value,mode:$('twrmode').value,role:$('role').value,kpos:$('kpos').value,kspd:$('kspd').value,kacc:$('kacc').value});"
 "  fetch('/api/set?'+q,{cache:'no-store'}).then(()=>load());}"
 "function draw(t, v, label){"
 "  const ctx=$('plot').getContext('2d');"
@@ -217,12 +219,13 @@ static esp_err_t cfg_get(httpd_req_t* r)
     char buf[192];
     int n = snprintf(buf, sizeof(buf),
         "{\"panid\":%u,\"mac16\":%u,\"remote_id\":%u,"
-        "\"tpd\":%u,\"role\":%u,\"k_pos\":%u,\"k_spd\":%u,\"k_acc\":%u,"
+        "\"tpd\":%u,\"mode\":%u,\"role\":%u,\"k_pos\":%u,\"k_spd\":%u,\"k_acc\":%u,"
         "\"ant\":%u}",
         g_cfg.panid,
         g_cfg.mac16,
         g_cfg.remote_id,
         g_cfg.twr_processing_delay_us,
+        g_cfg.twr_mode,
         g_cfg.role,
         g_cfg.k_pos,
         g_cfg.k_spd,
@@ -243,6 +246,7 @@ static esp_err_t set_get(httpd_req_t* r)
         parse_u16(qs, "rid",  &g_cfg.remote_id);
         parse_u16(qs, "tpd",  &g_cfg.twr_processing_delay_us);
         parse_u16(qs, "ant",  &g_cfg.ant_delay);
+        parse_u8 (qs, "mode", &g_cfg.twr_mode, 1);
         parse_u8 (qs, "role", &g_cfg.role, 1);
         parse_u8 (qs, "kpos", &g_cfg.k_pos, 8);
         parse_u8 (qs, "kspd", &g_cfg.k_spd, 8);
