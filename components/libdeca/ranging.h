@@ -1,4 +1,11 @@
-
+/*
+ * libdeca - UWB Library for Qorvo/Decawave DW3000
+ *
+ * Copyright (C) 2016 - 2024 Bruno Randolf (br@einfach.org)
+ *
+ * This source code is licensed under the GNU Lesser General Public License,
+ * Version 3. See the file LICENSE.txt for more details.
+ */
 
 #ifndef DECA_RANGING
 #define DECA_RANGING
@@ -11,36 +18,13 @@
 
 /** TWR_PROCESSING_DELAY: the processing delay may need to be increased for
  * different processor and IRQ handling speeds */
-
+#define TWR_PROCESSING_DELAY 600 /* us */
 #define TWR_FAILED_VALUE	 UINT16_MAX
 #define TWR_OK_VALUE		 (UINT16_MAX - 1)
 #define TWR_MSG_GROUP		 0x20
 
-typedef struct {
-        uint64_t src;
-        uint64_t dst;
-        bool     single_sided;
-        bool     initiator;
-        bool     reported;
-        bool     valid;
-        uint16_t sequence;
-        uint16_t distance_cm;
-        double   tof_dtu;
-        double   tof_ps;
-        float    clock_offset_ratio;
-        uint32_t poll_tx_ts;
-        uint32_t poll_rx_ts;
-        uint32_t resp_tx_ts;
-        uint32_t resp_rx_ts;
-        uint32_t final_tx_ts;
-        uint32_t final_rx_ts;
-        uint32_t round_trip_init_dtu;
-        uint32_t round_trip_resp_dtu;
-        uint32_t reply_delay_init_dtu;
-        uint32_t reply_delay_resp_dtu;
-} twr_report_t;
-
-typedef void (*twr_cb_t)(const twr_report_t *report);
+typedef void (*twr_cb_t)(uint64_t src, uint64_t dst, uint16_t dist,
+						 uint16_t num);
 
 /** Initialize TWR with processing delay */
 void twr_init(uint32_t processing_delay_us, bool send_report);

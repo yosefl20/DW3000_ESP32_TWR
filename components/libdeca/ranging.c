@@ -9,7 +9,6 @@
 
 #include <math.h>
 #include <stdlib.h>
-#include <string.h>
 #ifdef __ZEPHYR__
 #include <zephyr/random/random.h>
 #endif
@@ -52,13 +51,8 @@ struct twr_msg_ss_resp {
 } __attribute__((packed));
 
 struct twr_msg_report {
-        uint16_t cnum; // sequence number / TWR ID
-        uint16_t dist;
-        uint32_t poll_rx_ts;
-        uint32_t resp_tx_ts;
-        uint32_t final_rx_ts;
-        uint32_t round;
-        uint32_t delay;
+	uint16_t cnum; // sequence number / TWR ID
+	uint16_t dist;
 } __attribute__((packed));
 
 #ifndef __ZEPHYR__
@@ -73,7 +67,6 @@ static bool twr_send_report;
 
 /* state */
 static twr_cb_t twr_observer_cb;
-static twr_report_t twr_report;
 static uint64_t twr_dst;
 static uint16_t twr_cnum = 0;
 static bool single_sided = false;
@@ -89,21 +82,11 @@ static void twr_handle_result(uint64_t src, uint64_t dst, uint16_t dist,
 
 static uint64_t twr_my_mac(uint64_t other_addr)
 {
-        if (IS_SHORT_ADDR(other_addr)) {
-                return dwmac_get_mac16();
-        } else {
-                return dwmac_get_mac64();
-        }
-}
-
-static void twr_report_reset(bool ss, bool initiator)
-{
-        memset(&twr_report, 0, sizeof(twr_report));
-        twr_report.single_sided = ss;
-        twr_report.initiator = initiator;
-        twr_report.reported = false;
-        twr_report.valid = false;
-        twr_report.distance_cm = TWR_FAILED_VALUE;
+	if (IS_SHORT_ADDR(other_addr)) {
+		return dwmac_get_mac16();
+	} else {
+		return dwmac_get_mac64();
+	}
 }
 
 /*
@@ -123,15 +106,14 @@ static bool twr_send_poll(uint64_t ancor)
 	dwmac_tx_set_preamble_timeout(tx, twr_pto);
 	dwmac_tx_set_timeout_handler(tx, twr_handle_timeout);
 
-        bool res = dwmac_transmit(tx);
-        if (res) {
-                DBG_UWB("Sent Poll to " LADDR_FMT, LADDR_PAR(ancor));
-                expected_msg = single_sided ? TWR_MSG_SSRESP : TWR_MSG_RESP;
-                twr_report.poll_tx_ts = (uint32_t)dw_get_tx_timestamp();
-        } else {
-                LOG_ERR("Failed to send Poll to " LADDR_FMT, LADDR_PAR(ancor));
-                twr_retry();
-        }
+	bool res = dwmac_transmit(tx);
+	if (res) {
+		DBG_UWB("Sent Poll to " LADDR_FMT, LADDR_PAR(ancor));
+		expected_msg = single_sided ? TWR_MSG_SSRESP : TWR_MSG_RESP;
+	} else {
+		LOG_ERR("Failed to send Poll to " LADDR_FMT, LADDR_PAR(ancor));
+		twr_retry();
+	}
 
 	return res;
 }
@@ -139,38 +121,34 @@ static bool twr_send_poll(uint64_t ancor)
 /* ANCOR -> TAG */
 static bool twr_send_response(uint64_t tag, uint64_t poll_rx_ts)
 {
-        struct txbuf* tx = dwmac_txbuf_get();
-        if (tx == NULL) {
-                return false;
-        }
+	struct txbuf* tx = dwmac_txbuf_get();
+	if (tx == NULL) {
+		return false;
+	}
 
-        last_poll_rx_ts = poll_rx_ts;
-        twr_report_reset(false, false);
-        twr_report.poll_rx_ts = (uint32_t)poll_rx_ts;
+	last_poll_rx_ts = poll_rx_ts;
+	uint64_t resp_tx_time = poll_rx_ts + twr_delay_dtu;
 
-        uint64_t resp_tx_time = poll_rx_ts + twr_delay_dtu;
+	dwprot_prepare(tx, 0, TWR_MSG_RESP, tag);
+	dwmac_tx_set_ranging(tx);
+	dwmac_tx_expect_response(tx, twr_rx_delay);
+	dwmac_tx_set_preamble_timeout(tx, twr_pto);
+	dwmac_tx_set_txtime(tx, resp_tx_time);
 
-        dwprot_prepare(tx, 0, TWR_MSG_RESP, tag);
-        dwmac_tx_set_ranging(tx);
-        dwmac_tx_expect_response(tx, twr_rx_delay);
-        dwmac_tx_set_preamble_timeout(tx, twr_pto);
-        dwmac_tx_set_txtime(tx, resp_tx_time);
+	bool res = dwmac_transmit(tx);
+	if (res) {
+		DBG_UWB("Sent Response to " LADDR_FMT " after %dus", LADDR_PAR(tag),
+				(int)DTU_TO_US(resp_tx_time - poll_rx_ts));
+		expected_msg = TWR_MSG_FINA;
+	} else {
+		LOG_ERR("Failed to send Response to " LADDR_FMT, LADDR_PAR(tag));
+		LOG_INF_TS("rx_ts: ", poll_rx_ts);
+		LOG_INF_TS("tx_ts: ", resp_tx_time);
+		LOG_INF_TS("delay: ", twr_delay_dtu);
+		expected_msg = 0;
+	}
 
-        bool res = dwmac_transmit(tx);
-        if (res) {
-                DBG_UWB("Sent Response to " LADDR_FMT " after %dus", LADDR_PAR(tag),
-                                (int)DTU_TO_US(resp_tx_time - poll_rx_ts));
-                expected_msg = TWR_MSG_FINA;
-                twr_report.resp_tx_ts = (uint32_t)(resp_tx_time + DWPHY_ANTENNA_DELAY);
-        } else {
-                LOG_ERR("Failed to send Response to " LADDR_FMT, LADDR_PAR(tag));
-                LOG_INF_TS("rx_ts: ", poll_rx_ts);
-                LOG_INF_TS("tx_ts: ", resp_tx_time);
-                LOG_INF_TS("delay: ", twr_delay_dtu);
-                expected_msg = 0;
-        }
-
-        return res;
+	return res;
 }
 
 /* ANCOR -> TAG */
@@ -221,23 +199,17 @@ static bool twr_send_final(uint64_t ancor, uint64_t resp_rx_ts)
 	/* Delayed TX time has a 8ns resolution because the last 9 bit of the
 	 * DTU are ignored when programming the delayed TX time. We need to do
 	 * the same in the calculated TX time */
-        uint64_t final_tx_time = (resp_rx_ts + twr_delay_dtu) & DTU_DELAYEDTRX_MASK;
+	uint64_t final_tx_time = (resp_rx_ts + twr_delay_dtu) & DTU_DELAYEDTRX_MASK;
 
-        /* Final TX timestamp is the transmission time we programmed plus the TX
-         * antenna delay. */
-        uint64_t final_tx_ts = (final_tx_time + DWPHY_ANTENNA_DELAY) & DTU_MASK;
+	/* Final TX timestamp is the transmission time we programmed plus the TX
+	 * antenna delay. */
+	uint64_t final_tx_ts = (final_tx_time + DWPHY_ANTENNA_DELAY) & DTU_MASK;
 
-        twr_report.resp_rx_ts = (uint32_t)resp_rx_ts;
-        twr_report.final_tx_ts = (uint32_t)final_tx_ts;
-
-        struct twr_msg_final* final_msg
-                = dwprot_prepare(tx, sizeof(struct twr_msg_final), TWR_MSG_FINA, ancor);
-        final_msg->cnum = twr_cnum;
-        final_msg->round = resp_rx_ts - poll_tx_ts;
-        final_msg->delay = final_tx_ts - resp_rx_ts;
-
-        twr_report.round_trip_init_dtu = final_msg->round;
-        twr_report.reply_delay_init_dtu = final_msg->delay;
+	struct twr_msg_final* final_msg
+		= dwprot_prepare(tx, sizeof(struct twr_msg_final), TWR_MSG_FINA, ancor);
+	final_msg->cnum = twr_cnum;
+	final_msg->round = resp_rx_ts - poll_tx_ts;
+	final_msg->delay = final_tx_ts - resp_rx_ts;
 
 	dwmac_tx_set_ranging(tx);
 	dwmac_tx_set_txtime(tx, final_tx_time);
@@ -274,39 +246,32 @@ static bool twr_send_final(uint64_t ancor, uint64_t resp_rx_ts)
 }
 
 /* ANCOR -> TAG */
-static bool twr_send_report_msg(uint64_t tag, uint16_t dist,
-                                                                const twr_report_t* info)
+static bool twr_send_report_msg(uint64_t tag, uint16_t dist, uint16_t cnum,
+								uint64_t final_rx_ts)
 {
-        struct txbuf* tx = dwmac_txbuf_get();
-        if (tx == NULL) {
-                return false;
-        }
+	struct txbuf* tx = dwmac_txbuf_get();
+	if (tx == NULL) {
+		return false;
+	}
 
-        expected_msg = 0;
+	expected_msg = 0;
 
-        struct twr_msg_report* msg
-                = dwprot_prepare(tx, sizeof(struct twr_msg_report), TWR_MSG_REPO, tag);
-        msg->cnum = info ? info->sequence : 0;
-        msg->dist = dist;
-        msg->poll_rx_ts = info ? info->poll_rx_ts : 0;
-        msg->resp_tx_ts = info ? info->resp_tx_ts : 0;
-        msg->final_rx_ts = info ? info->final_rx_ts : 0;
-        msg->round = info ? info->round_trip_init_dtu : 0;
-        msg->delay = info ? info->reply_delay_init_dtu : 0;
+	struct twr_msg_report* msg
+		= dwprot_prepare(tx, sizeof(struct twr_msg_report), TWR_MSG_REPO, tag);
+	msg->cnum = cnum;
+	msg->dist = dist;
 
-        uint64_t final_rx_ts = info ? info->final_rx_ts : 0;
-        uint64_t rep_tx_time = (final_rx_ts + twr_delay_dtu) & DTU_DELAYEDTRX_MASK;
-        dwmac_tx_set_txtime(tx, rep_tx_time);
+	uint64_t rep_tx_time = (final_rx_ts + twr_delay_dtu) & DTU_DELAYEDTRX_MASK;
+	dwmac_tx_set_txtime(tx, rep_tx_time);
 
-        bool res = dwmac_transmit(tx);
-        LOG_TX_RES(res, "Report to " LADDR_FMT ": distance %u cm", LADDR_PAR(tag),
-                           dist);
+	bool res = dwmac_transmit(tx);
+	LOG_TX_RES(res, "Report to " LADDR_FMT ": distance %u cm", LADDR_PAR(tag),
+			   dist);
 
-        // we have been the destination of this TWR sequence
-        twr_handle_result(tag, twr_my_mac(tag), dist,
-                                          info ? info->sequence : 0, false, false);
+	// we have been the destination of this TWR sequence
+	twr_handle_result(tag, twr_my_mac(tag), dist, cnum, false, false);
 
-        return res;
+	return res;
 }
 
 /*
@@ -376,11 +341,12 @@ int twr_distance_calculation(uint32_t poll_rx_ts, uint32_t resp_tx_ts,
  * Management
  */
 
-static void twr_notify_observer(void)
+static void twr_callback(uint64_t src, uint64_t dst, uint16_t dist,
+						 uint16_t cnum)
 {
-        if (twr_observer_cb) {
-                twr_observer_cb(&twr_report);
-        }
+	if (twr_observer_cb) {
+		twr_observer_cb(src, dst, dist, cnum);
+	}
 }
 
 static void twr_retry(void)
@@ -395,24 +361,16 @@ static void twr_retry(void)
 		LOG_INF("retry %d to " LADDR_FMT " after %d ms", retry,
 				LADDR_PAR(twr_dst), d);
 		twr_send_poll(twr_dst);
-        } else {
-                LOG_ERR("retry limit exceeded " LADDR_FMT, LADDR_PAR(twr_dst));
-                twr_report.src = twr_my_mac(twr_dst);
-                twr_report.dst = twr_dst;
-                twr_report.sequence = twr_cnum;
-                twr_report.distance_cm = TWR_FAILED_VALUE;
-                twr_report.valid = false;
-                twr_report.reported = false;
-                twr_report.initiator = true;
-                twr_report.single_sided = single_sided;
-                twr_notify_observer();
-                in_progress = false;
-        }
+	} else {
+		LOG_ERR("retry limit exceeded " LADDR_FMT, LADDR_PAR(twr_dst));
+		twr_callback(twr_my_mac(twr_dst), twr_dst, TWR_FAILED_VALUE, twr_cnum);
+		in_progress = false;
+	}
 }
 
 static void twr_handle_timeout(uint32_t status)
 {
-	//LOG_ERR("RX timeout from " LADDR_FMT, LADDR_PAR(twr_dst));
+	LOG_ERR("RX timeout from " LADDR_FMT, LADDR_PAR(twr_dst));
 	if (expected_msg == TWR_MSG_RESP || expected_msg == TWR_MSG_REPO
 		|| expected_msg == TWR_MSG_SSRESP) {
 		/* The TAG (Initiator) side can retry the whole exchange */
@@ -427,22 +385,13 @@ static void twr_handle_timeout(uint32_t status)
 }
 
 static void twr_handle_result(uint64_t src, uint64_t dst, uint16_t dist,
-                                                          uint16_t cnum, bool reported, bool initiator)
+							  uint16_t cnum, bool reported, bool initiator)
 {
-        twr_report.src = src;
-        twr_report.dst = dst;
-        twr_report.sequence = cnum;
-        twr_report.distance_cm = dist;
-        twr_report.reported = reported;
-        twr_report.initiator = initiator;
-        twr_report.single_sided = single_sided;
-        twr_report.valid = false;
-
-        if (dist == TWR_FAILED_VALUE) {
-                LOG_ERR("#%d " LADDR_FMT " -> " LADDR_FMT
-                                ": Distance calculation failed %s",
-                                cnum, LADDR_PAR(src), LADDR_PAR(dst), reported ? "REP" : "");
-                if (initiator) {
+	if (dist == TWR_FAILED_VALUE) {
+		LOG_ERR("#%d " LADDR_FMT " -> " LADDR_FMT
+				": Distance calculation failed %s",
+				cnum, LADDR_PAR(src), LADDR_PAR(dst), reported ? "REP" : "");
+		if (initiator) {
 			twr_retry();
 		}
 	} else if (dist == 0) {
@@ -455,15 +404,14 @@ static void twr_handle_result(uint64_t src, uint64_t dst, uint16_t dist,
 	} else if (dist == TWR_OK_VALUE) {
 		// this is on initiator side when no reports are expected, we don't know
 		// the distance
-                LOG_INF("#%d " LADDR_FMT " -> " LADDR_FMT ": OK", cnum, LADDR_PAR(src),
-                                LADDR_PAR(dst));
-        } else {
-                LOG_INF("#%d " LADDR_FMT " -> " LADDR_FMT ": %u cm %s", cnum,
-                                LADDR_PAR(src), LADDR_PAR(dst), dist, reported ? "REP" : "");
-                twr_report.valid = true;
-                twr_notify_observer();
-                in_progress = false;
-        }
+		LOG_INF("#%d " LADDR_FMT " -> " LADDR_FMT ": OK", cnum, LADDR_PAR(src),
+				LADDR_PAR(dst));
+	} else {
+		LOG_INF("#%d " LADDR_FMT " -> " LADDR_FMT ": %u cm %s", cnum,
+				LADDR_PAR(src), LADDR_PAR(dst), dist, reported ? "REP" : "");
+		twr_callback(src, dst, dist, cnum);
+		in_progress = false;
+	}
 }
 
 /*
@@ -472,115 +420,60 @@ static void twr_handle_result(uint64_t src, uint64_t dst, uint16_t dist,
 
 /* ANCOR */
 static void twr_handle_final(const struct twr_msg_final* msg_final,
-                                                         uint64_t final_rx_ts, uint64_t src)
+							 uint64_t final_rx_ts, uint64_t src)
 {
-        DBG_UWB("Received Final from " LADDR_FMT, LADDR_PAR(src));
+	DBG_UWB("Received Final from " LADDR_FMT, LADDR_PAR(src));
 
-        expected_msg = 0;
-        uint32_t resp_tx_ts = dwt_readtxtimestamplo32();
+	expected_msg = 0;
+	uint32_t resp_tx_ts = dwt_readtxtimestamplo32();
 
-        int dist
-                = twr_distance_calculation(last_poll_rx_ts, resp_tx_ts, final_rx_ts,
-                                                                   msg_final->round, msg_final->delay);
-        dist = twr_fixup_distance(dist);
+	int dist
+		= twr_distance_calculation(last_poll_rx_ts, resp_tx_ts, final_rx_ts,
+								   msg_final->round, msg_final->delay);
+	dist = twr_fixup_distance(dist);
 
-        uint32_t poll_rx_ts32 = (uint32_t)last_poll_rx_ts;
-        uint32_t final_rx_ts32 = (uint32_t)final_rx_ts;
-
-        twr_report.sequence = msg_final->cnum;
-        twr_report.round_trip_init_dtu = msg_final->round;
-        twr_report.reply_delay_init_dtu = msg_final->delay;
-        twr_report.final_rx_ts = final_rx_ts32;
-        twr_report.round_trip_resp_dtu = (uint32_t)(final_rx_ts32 - resp_tx_ts);
-        twr_report.reply_delay_resp_dtu = (uint32_t)(resp_tx_ts - poll_rx_ts32);
-        twr_report.tof_dtu = twr_distance_calculation_dtu(poll_rx_ts32,
-                                                                                                resp_tx_ts,
-                                                                                                final_rx_ts32,
-                                                                                                msg_final->round,
-                                                                                                msg_final->delay);
-        twr_report.tof_ps = DTU_TO_PS(twr_report.tof_dtu);
-        twr_report.distance_cm = dist;
-        twr_report.clock_offset_ratio = 0.0f;
-
-        if (twr_send_report) {
-                // result will be handled after sending the report (time critical)
-                twr_send_report_msg(src, dist, &twr_report);
-        } else {
-                // add result. we have been the destination of this TWR sequence
-                twr_handle_result(src, twr_my_mac(src), dist, msg_final->cnum, false,
-                                                  false);
-        }
+	if (twr_send_report) {
+		// result will be handled after sending the report (time critical)
+		twr_send_report_msg(src, dist, msg_final->cnum, final_rx_ts);
+	} else {
+		// add result. we have been the destination of this TWR sequence
+		twr_handle_result(src, twr_my_mac(src), dist, msg_final->cnum, false,
+						  false);
+	}
 }
 
 /* TAG */
 static void twr_handle_report(const struct twr_msg_report* msg, uint64_t src)
 {
-        /* no more messages expected */
-        expected_msg = 0;
+	/* no more messages expected */
+	expected_msg = 0;
 
-        twr_report.sequence = msg->cnum;
-        twr_report.distance_cm = msg->dist;
-        twr_report.poll_rx_ts = msg->poll_rx_ts;
-        twr_report.resp_tx_ts = msg->resp_tx_ts;
-        twr_report.final_rx_ts = msg->final_rx_ts;
-        twr_report.round_trip_init_dtu = msg->round;
-        twr_report.reply_delay_init_dtu = msg->delay;
-        twr_report.round_trip_resp_dtu = (uint32_t)(msg->final_rx_ts - msg->resp_tx_ts);
-        twr_report.reply_delay_resp_dtu = (uint32_t)(msg->resp_tx_ts - msg->poll_rx_ts);
-        twr_report.tof_dtu = twr_distance_calculation_dtu(msg->poll_rx_ts,
-                                                                                                msg->resp_tx_ts,
-                                                                                                msg->final_rx_ts,
-                                                                                                msg->round,
-                                                                                                msg->delay);
-        twr_report.tof_ps = DTU_TO_PS(twr_report.tof_dtu);
-        twr_report.single_sided = false;
-        twr_report.initiator = true;
-        twr_report.reported = true;
-        twr_report.clock_offset_ratio = 0.0f;
-
-        /* distance back to me (tag) */
-        twr_handle_result(twr_my_mac(src), src, msg->dist, msg->cnum, true, true);
+	/* distance back to me (tag) */
+	twr_handle_result(twr_my_mac(src), src, msg->dist, msg->cnum, true, true);
 }
 
 static void twr_handle_ss_response(const struct rxbuf* rx, uint64_t src)
 {
-        const struct twr_msg_ss_resp* msg = dwprot_get_payload(rx->buf);
-        uint32_t poll_tx_ts = dwt_readtxtimestamplo32();
-        uint32_t resp_rx_ts = (uint32_t)rx->ts;
+	const struct twr_msg_ss_resp* msg = dwprot_get_payload(rx->buf);
+	uint32_t poll_tx_ts = dwt_readtxtimestamplo32();
+	uint32_t resp_rx_ts = (uint32_t)rx->ts;
 
-        uint32_t rtd_init = resp_rx_ts - poll_tx_ts;
-        uint32_t rtd_resp = msg->resp_tx_ts - msg->poll_rx_ts;
+	uint32_t rtd_init = resp_rx_ts - poll_tx_ts;
+	uint32_t rtd_resp = msg->resp_tx_ts - msg->poll_rx_ts;
 
 #if CONFIG_DECA_USE_CARRIERINTEG
-        float clockOffsetRatio = -dwphy_get_rx_clock_offset_ci(rx->ci) / 1.0e6;
+	float clockOffsetRatio = -dwphy_get_rx_clock_offset_ci(rx->ci) / 1.0e6;
 #else
-        float clockOffsetRatio
-                = ((float)dwt_readclockoffset()) / (uint32_t)(1 << 26);
+	float clockOffsetRatio
+		= ((float)dwt_readclockoffset()) / (uint32_t)(1 << 26);
 #endif
 
-        double tof
-                = DTU_TO_PS((rtd_init - rtd_resp * (1 - (double)clockOffsetRatio)) / 2.0);
-        int dist = TIME_TO_DISTANCE(tof) * 100;
+	double tof
+		= DTU_TO_PS((rtd_init - rtd_resp * (1 - (double)clockOffsetRatio)) / 2.0);
+	int dist = TIME_TO_DISTANCE(tof) * 100;
 
-        dist = twr_fixup_distance(dist);
-        twr_report.sequence = twr_cnum;
-        twr_report.distance_cm = dist;
-        twr_report.poll_tx_ts = poll_tx_ts;
-        twr_report.poll_rx_ts = msg->poll_rx_ts;
-        twr_report.resp_tx_ts = msg->resp_tx_ts;
-        twr_report.resp_rx_ts = resp_rx_ts;
-        twr_report.round_trip_init_dtu = rtd_init;
-        twr_report.round_trip_resp_dtu = rtd_resp;
-        twr_report.reply_delay_init_dtu = rtd_resp;
-        twr_report.reply_delay_resp_dtu = 0;
-        twr_report.tof_dtu = (rtd_init - rtd_resp * (1 - (double)clockOffsetRatio)) / 2.0;
-        twr_report.tof_ps = tof;
-        twr_report.single_sided = true;
-        twr_report.initiator = true;
-        twr_report.reported = false;
-        twr_report.clock_offset_ratio = clockOffsetRatio;
-
-        twr_handle_result(twr_my_mac(src), src, dist, twr_cnum, false, true);
+	dist = twr_fixup_distance(dist);
+	twr_handle_result(twr_my_mac(src), src, dist, twr_cnum, false, true);
 }
 
 static size_t twr_get_msg_len(uint8_t func)
@@ -732,20 +625,17 @@ void twr_init(uint32_t processing_delay_us, bool send_report)
 
 bool twr_start(uint64_t dst)
 {
-        if (!dwhw_is_ready()) {
-                LOG_ERR("Not ready");
-                return false;
-        }
+	if (!dwhw_is_ready()) {
+		LOG_ERR("Not ready");
+		return false;
+	}
 
-        twr_dst = dst;
-        single_sided = false;
-        twr_cnum++;
-        in_progress = true;
-        retry = 0;
-        twr_report_reset(false, true);
-        twr_report.sequence = twr_cnum;
-        twr_report.distance_cm = TWR_FAILED_VALUE;
-        return twr_send_poll(twr_dst);
+	twr_dst = dst;
+	single_sided = false;
+	twr_cnum++;
+	in_progress = true;
+	retry = 0;
+	return twr_send_poll(twr_dst);
 }
 
 bool twr_start_ss(uint64_t dst)
@@ -755,15 +645,12 @@ bool twr_start_ss(uint64_t dst)
 		return false;
 	}
 
-        twr_dst = dst;
-        single_sided = true;
-        twr_cnum++;
-        in_progress = true;
-        retry = 0;
-        twr_report_reset(true, true);
-        twr_report.sequence = twr_cnum;
-        twr_report.distance_cm = TWR_FAILED_VALUE;
-        return twr_send_poll(twr_dst);
+	twr_dst = dst;
+	single_sided = true;
+	twr_cnum++;
+	in_progress = true;
+	retry = 0;
+	return twr_send_poll(twr_dst);
 }
 
 void twr_cancel(void)

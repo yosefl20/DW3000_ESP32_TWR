@@ -1,3 +1,12 @@
+/*
+ * libdeca - UWB Library for Qorvo/Decawave DW3000
+ *
+ * Copyright (C) 2016 - 2024 Bruno Randolf (br@einfach.org)
+ *
+ * This source code is licensed under the GNU Lesser General Public License,
+ * Version 3. See the file LICENSE.txt for more details.
+ */
+
 #include <string.h>
 
 #include <deca_device_api.h>
@@ -12,11 +21,6 @@
 extern struct rxbuf rx_buffer;
 extern struct txbuf* current_tx;
 extern bool rx_reenable;
-
-// Disable all IRQ logging to avoid timing jitter in ISR context
-#define DBG_UWB_IRQ(...)  do{}while(0)
-#define LOG_ERR_IRQ(...)  do{}while(0)
-#define LOG_INF_IRQ(...)  do{}while(0)
 
 #ifndef __ZEPHYR__
 static const char* LOG_TAG = "DECA";
